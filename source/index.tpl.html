@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="{{lang}}">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{meta_title}}</title>
+<meta name="description" content="{{meta_desc}}">
+<link rel="canonical" href="{{canonical}}">
+<link rel="alternate" hreflang="en" href="{{base}}/">
+<link rel="alternate" hreflang="uk" href="{{base}}/uk/">
+<link rel="alternate" hreflang="x-default" href="{{base}}/">
+<meta name="theme-color" content="#0E0C17">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BRNV Apps">
+<meta property="og:title" content="{{meta_title}}">
+<meta property="og:description" content="{{meta_desc}}">
+<meta property="og:url" content="{{canonical}}">
+<meta property="og:image" content="{{base}}/assets/img/og.png">
+<meta property="og:locale" content="{{og_locale}}">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="{{root}}favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="{{root}}assets/img/apple-touch-icon.png">
+<link rel="preload" href="{{root}}assets/fonts/manrope-{{font_sub}}-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{{root}}assets/fonts/inter-{{font_sub}}-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{{root}}assets/css/site.css?v={{v}}">
+<script type="application/ld+json">{{jsonld}}</script>
+</head>
+<body>
+<a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 btn-primary px-4 py-2">{{skip}}</a>
+
+<header class="sticky top-0 z-40 bg-bg/85 backdrop-blur border-b border-line">
+  <div class="max-w-[1280px] mx-auto px-6 h-20 flex items-center justify-between gap-6">
+    <a href="{{home}}" class="flex items-center gap-2 shrink-0" aria-label="BRNV Apps">
+      <span class="w-9 h-9 rounded-md bg-accent flex items-center justify-center text-bg font-head font-extrabold text-title-md" aria-hidden="true">B</span>
+      <span class="font-head text-title-lg tracking-tight">BRNV Apps</span>
+    </a>
+    <nav aria-label="{{nav_label}}" class="hidden lg:flex items-center gap-7">
+      <a href="#services" class="text-label-lg text-muted hover:text-ink transition-colors">{{nav_services}}</a>
+      <a href="#products" class="text-label-lg text-muted hover:text-ink transition-colors">{{nav_products}}</a>
+      <a href="#how-we-work" class="text-label-lg text-muted hover:text-ink transition-colors">{{nav_how}}</a>
+      <a href="#about" class="text-label-lg text-muted hover:text-ink transition-colors">{{nav_about}}</a>
+      <a href="#contact" class="text-label-lg text-muted hover:text-ink transition-colors">{{nav_contact}}</a>
+    </nav>
+    <div class="flex items-center gap-2 shrink-0">
+      <div class="inline-flex items-center p-1 rounded-full bg-surface border border-line" role="group" aria-label="{{lang_label}}">
+        <a href="{{en_href}}" hreflang="en" lang="en" class="px-2.5 py-1 rounded-full text-label-sm {{en_cls}}" {{en_cur}}>EN</a>
+        <a href="{{uk_href}}" hreflang="uk" lang="uk" class="px-2.5 py-1 rounded-full text-label-sm {{uk_cls}}" {{uk_cur}}>UA</a>
+      </div>
+      <a href="#contact" class="btn-primary hidden sm:inline-flex px-5 py-2.5 whitespace-nowrap">{{cta_start}}</a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <!-- HERO -->
+  <section class="relative overflow-hidden">
+    <div class="hero-glow absolute inset-0 pointer-events-none" aria-hidden="true"></div>
+    <div class="relative max-w-[1280px] mx-auto px-6 pt-12 pb-16 lg:pt-20 lg:pb-24 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+      <div class="lg:col-span-6 flex flex-col gap-6">
+        <div class="inline-flex items-center gap-2 self-start px-3 py-1.5 rounded-full bg-surface border border-line">
+          <span class="w-2 h-2 rounded-full bg-teal" aria-hidden="true"></span>
+          <span class="text-label-sm text-muted">{{hero_label}}</span>
+        </div>
+        <h1 id="hero-headline" class="font-head text-display-sm md:text-display-lg text-balance">{{hero_title_html}}</h1>
+        <p class="lead">{{hero_sub}}</p>
+        <div class="flex flex-wrap items-center gap-4 pt-1">
+          <a href="#contact" class="btn-primary px-6 py-3.5">{{cta_start}}</a>
+          <a href="#products" class="btn-secondary px-6 py-3.5">{{cta_products}}</a>
+        </div>
+        <ul class="flex flex-wrap items-center gap-x-6 gap-y-3 pt-5 border-t border-line text-label-md text-muted" aria-label="{{platforms_label}}">
+          <li class="flex items-center gap-2"><span class="text-accent text-[18px]">{{icon:smartphone}}</span>Android</li>
+          <li class="flex items-center gap-2"><span class="text-accent text-[18px]">{{icon:monitor}}</span>Windows</li>
+          <li class="flex items-center gap-2"><span class="text-accent text-[18px]">{{icon:laptop}}</span>macOS</li>
+          <li class="flex items-center gap-2"><span class="text-accent text-[18px]">{{icon:globe}}</span>Web</li>
+        </ul>
+      </div>
+      <div class="lg:col-span-6">
+        <div class="relative pb-10 sm:pb-6 sm:pr-10 lg:pl-6">
+          <figure class="rounded-lg overflow-hidden border border-line bg-surface shadow-2xl shadow-black/50">
+            <div class="flex items-center gap-1.5 px-4 h-8 bg-surface-high border-b border-line" aria-hidden="true">
+              <span class="w-2.5 h-2.5 rounded-full bg-line"></span><span class="w-2.5 h-2.5 rounded-full bg-line"></span><span class="w-2.5 h-2.5 rounded-full bg-line"></span>
+            </div>
+            <img src="{{root}}assets/img/audio-looper.webp" width="1600" height="900" alt="{{alt_looper}}" class="w-full h-auto block" fetchpriority="high">
+          </figure>
+          <figure class="absolute -bottom-2 right-0 sm:-bottom-6 w-[30%] max-w-[170px] rounded-[22px] border-[5px] border-surface-top overflow-hidden shadow-2xl shadow-black/60 bg-bg">
+            <img src="{{root}}assets/img/converter-mobile.webp" width="600" height="1231" alt="{{alt_conv_mobile}}" class="w-full h-auto block">
+          </figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services" class="section">
+    <div class="flex flex-col gap-3 mb-10 reveal">
+      <h2 class="h2">{{services_title}}</h2>
+      <p class="lead">{{services_sub}}</p>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+{{services}}
+    </div>
+  </section>
+
+  <!-- PRODUCTS -->
+  <section id="products" class="section">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 reveal">
+      <div class="flex flex-col gap-3">
+        <h2 class="h2">{{products_title}}</h2>
+        <p class="lead">{{products_sub}}</p>
+      </div>
+      <div class="flex flex-wrap items-center gap-2" role="group" aria-label="{{filter_label}}">
+        <button type="button" class="chip" data-filter="all" aria-pressed="true">{{filter_all}}</button>
+        <button type="button" class="chip" data-filter="android" aria-pressed="false">Android</button>
+        <button type="button" class="chip" data-filter="windows" aria-pressed="false">Windows</button>
+        <button type="button" class="chip" data-filter="macos" aria-pressed="false">macOS</button>
+        <button type="button" class="chip" data-filter="web" aria-pressed="false">Web</button>
+      </div>
+    </div>
+
+    <div id="products-grid" class="flex flex-col gap-6">
+{{products}}
+    </div>
+
+    <div id="in-dev" class="mt-12 flex flex-col gap-4">
+      <h3 class="font-head text-title-lg text-muted">{{in_dev_title}}</h3>
+      <div id="in-dev-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+{{indev}}
+      </div>
+    </div>
+
+    <div id="products-empty" hidden class="mt-6 p-8 rounded-lg bg-surface border border-line text-center flex flex-col items-center gap-4">
+      <p class="text-body-lg text-muted">{{empty_macos}}</p>
+      <a href="#contact" data-type="macos" class="btn-primary px-6 py-2.5">{{cta_start}}</a>
+    </div>
+  </section>
+
+  <!-- HOW WE WORK -->
+  <section id="how-we-work" class="section">
+    <h2 class="h2 mb-10 reveal">{{how_title}}</h2>
+    <ol class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+{{steps}}
+    </ol>
+  </section>
+
+  <!-- BANNER -->
+  <section class="max-w-[1280px] mx-auto px-6 pb-16 lg:pb-24">
+    <div class="reveal relative overflow-hidden rounded-xl border border-accent/40 bg-gradient-to-br from-accent/25 via-surface to-surface p-8 lg:p-12 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+      <div class="flex flex-col gap-3 max-w-2xl">
+        <h2 class="font-head text-display-md-mobile md:text-headline-lg text-balance">{{banner_title}}</h2>
+        <p class="text-body-lg text-muted text-pretty">{{banner_sub}}</p>
+      </div>
+      <a href="#contact" class="btn-primary px-7 py-4 shrink-0 self-start lg:self-auto">{{cta_start}} <span class="text-[18px]">{{icon:arrow-right}}</span></a>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" class="section">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 reveal">
+      <h2 class="h2 lg:col-span-4">{{about_title}}</h2>
+      <div class="lg:col-span-8 flex flex-col gap-5">
+        <p class="text-body-lg text-muted text-pretty">{{about_body}}</p>
+        <ul class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <li class="card p-5"><p class="font-head text-headline-md">4</p><p class="text-label-md text-muted mt-1">{{about_f1}}</p></li>
+          <li class="card p-5"><p class="font-head text-headline-md">4</p><p class="text-label-md text-muted mt-1">{{about_f2}}</p></li>
+          <li class="card p-5"><p class="font-head text-headline-md">{{about_f3_big}}</p><p class="text-label-md text-muted mt-1">{{about_f3}}</p></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="section">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+      <div class="lg:col-span-5 flex flex-col gap-5">
+        <h2 class="h2">{{contact_title}}</h2>
+        <p class="lead">{{contact_sub}}</p>
+        <div class="card p-5 flex items-center gap-4">
+          <span class="icon-tile">{{icon:mail}}</span>
+          <div class="flex flex-col">
+            <span class="text-label-sm text-muted">{{contact_direct}}</span>
+            <a href="mailto:mbrnvwork@gmail.com" class="text-title-md text-ink hover:text-accent break-all">mbrnvwork@gmail.com</a>
+          </div>
+        </div>
+      </div>
+      <div class="lg:col-span-7">
+        <form id="contact-form" class="card p-6 lg:p-8 flex flex-col gap-5" action="https://formsubmit.co/mbrnvwork@gmail.com" method="POST" novalidate>
+          <input type="hidden" name="_subject" value="BRNV Apps — new project request">
+          <input type="hidden" name="_template" value="table">
+          <input type="hidden" name="_captcha" value="false">
+          <input type="hidden" name="language" value="{{lang}}">
+          <input type="text" name="_honey" class="hidden" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <label class="flex flex-col gap-2"><span class="text-label-lg">{{form_name}}</span>
+              <input name="name" type="text" required autocomplete="name" class="field" placeholder="{{ph_name}}"></label>
+            <label class="flex flex-col gap-2"><span class="text-label-lg">{{form_email}}</span>
+              <input name="email" type="email" required autocomplete="email" inputmode="email" class="field" placeholder="you@company.com"></label>
+          </div>
+          <label class="flex flex-col gap-2"><span class="text-label-lg">{{form_type}}</span>
+            <select name="project_type" id="project-type" class="field">
+{{type_options}}
+            </select></label>
+          <label class="flex flex-col gap-2"><span class="text-label-lg">{{form_msg}}</span>
+            <textarea name="message" rows="5" required class="field resize-y" placeholder="{{ph_msg}}"></textarea></label>
+          <p id="form-error" class="hidden text-label-md text-[#FFB4AB]" role="alert"></p>
+          <div class="flex flex-wrap items-center gap-4">
+            <button type="submit" class="btn-primary px-7 py-3.5">{{form_send}}</button>
+            <p id="form-ok" class="hidden items-center gap-2 text-label-lg text-teal" role="status">{{icon:circle-check}} {{form_ok}}</p>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="border-t border-line">
+  <div class="max-w-[1280px] mx-auto px-6 py-12 flex flex-col gap-8">
+    <div class="flex flex-col md:flex-row md:items-start justify-between gap-8">
+      <div class="flex flex-col gap-3">
+        <a href="{{home}}" class="flex items-center gap-2" aria-label="BRNV Apps">
+          <span class="w-8 h-8 rounded-md bg-accent flex items-center justify-center text-bg font-head font-extrabold" aria-hidden="true">B</span>
+          <span class="font-head text-title-lg">BRNV Apps</span>
+        </a>
+        <p class="text-body-md text-muted">{{hero_title}}</p>
+      </div>
+      <nav aria-label="{{footer_nav}}" class="grid grid-cols-2 sm:flex sm:flex-wrap gap-x-8 gap-y-3 text-label-lg text-muted">
+        <a href="#services" class="hover:text-ink">{{nav_services}}</a>
+        <a href="#products" class="hover:text-ink">{{nav_products}}</a>
+        <a href="#how-we-work" class="hover:text-ink">{{nav_how}}</a>
+        <a href="#about" class="hover:text-ink">{{nav_about}}</a>
+        <a href="#contact" class="hover:text-ink">{{nav_contact}}</a>
+        <a href="{{privacy_href}}" class="hover:text-ink">{{footer_privacy}}</a>
+      </nav>
+    </div>
+    <div class="pt-6 border-t border-line flex flex-col sm:flex-row justify-between gap-3 text-label-md text-muted">
+      <span>© 2026 BRNV Apps</span>
+      <a href="https://github.com/Barik421" class="hover:text-ink inline-flex items-center gap-1.5" rel="me">GitHub {{icon:external-link}}</a>
+    </div>
+  </div>
+</footer>
+
+<script>window.BRNV={formErr:"{{form_err}}",formInvalid:"{{form_invalid}}",sending:"{{form_sending}}"};</script>
+<script src="{{root}}assets/js/site.js?v={{v}}" defer></script>
+</body>
+</html>

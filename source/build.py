@@ -1,0 +1,322 @@
+#!/usr/bin/env python3
+"""Builds the BRNV Apps static site (EN + UK) into ../site."""
+import html, json, os, re, shutil, subprocess, sys, time
+
+SRC = os.path.dirname(os.path.abspath(__file__))
+OUT = os.path.dirname(SRC)
+ICONS = os.path.join(SRC, 'node_modules/lucide-static/icons')
+BASE = os.environ.get('SITE_BASE', 'https://barik421.github.io/brnv-apps-site').rstrip('/')
+V = str(int(time.time()))[-6:]
+
+def icon(name):
+    svg = open(f'{ICONS}/{name}.svg').read()
+    svg = re.sub(r'<!--.*?-->', '', svg, flags=re.S).strip()
+    svg = re.sub(r'<svg[^>]*>', lambda m: re.sub(r'\s(width|height|class)="[^"]*"', '', m.group(0)), svg, count=1)
+    return svg.replace('<svg', '<svg class="ico" aria-hidden="true" focusable="false"', 1)
+
+# ---------------------------------------------------------------- strings
+T = {
+ 'en': dict(
+  meta_title='BRNV Apps — Software studio. Any idea. Any platform.',
+  meta_desc='BRNV Apps designs, builds and launches apps for Android, Windows, macOS and the web — custom projects, ready-made products and licensing.',
+  og_locale='en_US', skip='Skip to content', nav_label='Main navigation', lang_label='Language', footer_nav='Footer navigation',
+  nav_services='Services', nav_products='Products', nav_how='How we work', nav_about='About', nav_contact='Contact',
+  cta_start='Start a project', cta_products='See our products',
+  hero_label='Software studio · Open for projects', hero_title='Any idea. Any platform.',
+  hero_sub='We design, build and launch apps for Android, Windows, macOS and the web — from the first sketch to the store listing.',
+  platforms_label='Platforms we build for',
+  alt_looper='BRNV Audio Looper — mix arrangement timeline on Windows', alt_conv_mobile='BRNV Currency Converter on a phone',
+  services_title='What we build', services_sub='From the first sketch to the store listing — mobile, desktop and web.',
+  discuss='Discuss',
+  products_title='Our products', products_sub='Our own apps — proof that we ship real, working software.',
+  filter_label='Filter products by platform', filter_all='All', in_dev_title='In development',
+  available='Available', coming='Coming soon',
+  empty_macos='Our first macOS release is in the workshop. Need a custom macOS app?',
+  how_title='How we work',
+  banner_title="Have an idea? Let's build it.",
+  banner_sub='Custom apps, ready-made products, licensing — pricing is discussed individually for each project.',
+  about_title='About BRNV Apps',
+  about_body='BRNV Apps is a software studio founded by Maksym Baranovych. We build fast, practical products for everyday work and life — our own apps and client projects, from the first idea to a published app on Android, Windows, macOS and the web.',
+  about_f1='own products — released and in development', about_f2='platforms: Android, Windows, macOS, Web', about_f3='language: we build products for any market and audience', about_f3_big='Any',
+  contact_title='Start a project', contact_sub="Tell us what you want to build or license. We'll reply directly to discuss scope and next steps.",
+  contact_direct='Direct email',
+  form_name='Name', form_email='Email', form_type='Project type', form_msg='Message', form_send='Send',
+  ph_name='Your name', ph_msg='Tell us briefly about your idea or the product you are interested in…',
+  form_ok="Thanks! We'll get back to you soon.", form_sending='Sending…',
+  form_invalid='Please fill in your name, a valid email and a message.',
+  form_err='Could not send the message. Please email us at mbrnvwork@gmail.com.',
+  footer_privacy='Privacy Policy',
+  types=[('android','Android app'),('windows','Windows app'),('macos','macOS app'),('web','Website or web app'),('extension','Browser extension'),('license','Buy or license a product'),('other','Other')],
+  services=[
+   ('smartphone','Android apps','Native Kotlin & Jetpack Compose apps, published to Google Play.','android'),
+   ('monitor','Windows desktop apps','Fast native apps for Windows 10 and 11, published to Microsoft Store.','windows'),
+   ('laptop','macOS apps','Native desktop tools that feel at home on the Mac.','macos'),
+   ('globe','Websites & web apps','Fast, SEO-ready, multilingual sites and web tools.','web'),
+   ('puzzle','Browser extensions','Lightweight Chrome and Edge extensions for everyday tasks.','extension'),
+   ('package','Ready-made products','Buy or license one of our apps for your business.','license'),
+  ],
+  steps=[('lightbulb','Idea','We map your goal, target platforms and the core features.'),
+         ('pen-tool','Design','Clear flows and interfaces tailored to each platform.'),
+         ('code-xml','Build','Clean, fast engineering with regular working builds you can try.'),
+         ('rocket','Launch & support','Store listings, release checks and ongoing updates.')],
+  products=dict(
+   converter=dict(desc='Fast currency converter: 77 currencies + 19 cryptocurrencies, works offline.',
+                  badges=[('Web','available'),('Android','soon_play')], cta='Open web app', alt='BRNV Currency Converter web app'),
+   looper=dict(desc='Turn a few tracks into a seamless mix from 15 minutes to 10 hours. Fully offline.',
+               badges=[('Windows','available_ms')], cta='Get it on Microsoft Store', alt='BRNV Audio Looper timeline editor'),
+   shortcuts=dict(desc='Type less: expand short codes into full text anywhere in Windows.'),
+   family=dict(desc='Calm reminders to keep in touch with the people who matter, across time zones.'),
+  ),
+  badge_soon_play='Coming soon to Google Play', badge_available_ms='Available on Microsoft Store',
+  privacy_title='Privacy Policy', privacy_back='Back to home',
+  privacy_body="""<p>Last updated: 20 December 2026.</p>
+<h2>What this website collects</h2>
+<p>This website does not use analytics, advertising or tracking cookies.</p>
+<p>When you send the contact form, the details you enter (name, email, project type and message) are delivered to our inbox through the FormSubmit service (formsubmit.co). We use them only to reply to your request and do not share them with anyone else.</p>
+<h2>Our apps</h2>
+<p>Each BRNV app has its own privacy policy, available on its store page or website.</p>
+<h2>Your rights</h2>
+<p>You can ask us to delete any message you have sent by writing to <a href="mailto:mbrnvwork@gmail.com">mbrnvwork@gmail.com</a>.</p>""",
+ ),
+ 'uk': dict(
+  meta_title='BRNV Apps — студія розробки. Будь-яка ідея. Будь-яка платформа.',
+  meta_desc='BRNV Apps проєктує, розробляє та запускає застосунки для Android, Windows, macOS і вебу — проєкти на замовлення, готові продукти та ліцензування.',
+  og_locale='uk_UA', skip='Перейти до вмісту', nav_label='Головна навігація', lang_label='Мова', footer_nav='Навігація в підвалі',
+  nav_services='Послуги', nav_products='Продукти', nav_how='Як ми працюємо', nav_about='Про нас', nav_contact='Контакти',
+  cta_start='Почати проєкт', cta_products='Наші продукти',
+  hero_label='Студія розробки · Відкриті до проєктів', hero_title='Будь-яка ідея. Будь-яка платформа.',
+  hero_sub='Проєктуємо, розробляємо та запускаємо застосунки для Android, Windows, macOS і вебу — від першого ескізу до публікації в магазині.',
+  platforms_label='Платформи, для яких ми розробляємо',
+  alt_looper='BRNV Audio Looper — таймлайн міксу у Windows', alt_conv_mobile='BRNV Currency Converter на телефоні',
+  services_title='Що ми створюємо', services_sub='Від першого ескізу до публікації в магазині — мобільні, десктопні й вебзастосунки.',
+  discuss='Обговорити',
+  products_title='Наші продукти', products_sub='Власні застосунки — доказ того, що ми випускаємо справжні робочі продукти.',
+  filter_label='Фільтр продуктів за платформою', filter_all='Усі', in_dev_title='У розробці',
+  available='Доступно', coming='Незабаром',
+  empty_macos='Наш перший реліз для macOS уже в роботі. Потрібен застосунок для macOS на замовлення?',
+  how_title='Як ми працюємо',
+  banner_title='Є ідея? Втілимо її разом.',
+  banner_sub='Застосунки на замовлення, готові продукти, ліцензування — вартість обговорюємо окремо для кожного проєкту.',
+  about_title='Про BRNV Apps',
+  about_body='BRNV Apps — студія розробки. Ми створюємо швидкі й практичні продукти для роботи та повсякдення — власні застосунки й проєкти клієнтів, від першої ідеї до опублікованого застосунку на Android, Windows, macOS і в вебі.',
+  about_f1='власні продукти — випущені та в розробці', about_f2='платформи: Android, Windows, macOS, Web', about_f3='мова: створюємо продукти для будь-якого ринку й аудиторії', about_f3_big='Будь-яка',
+  contact_title='Почати проєкт', contact_sub='Розкажіть, що ви хочете створити або ліцензувати. Ми відповімо напряму, щоб обговорити обсяг і наступні кроки.',
+  contact_direct='Пошта напряму',
+  form_name='Ім’я', form_email='Email', form_type='Тип проєкту', form_msg='Повідомлення', form_send='Надіслати',
+  ph_name='Ваше ім’я', ph_msg='Коротко опишіть ідею або продукт, який вас цікавить…',
+  form_ok='Дякуємо! Ми скоро зв’яжемося з вами.', form_sending='Надсилаємо…',
+  form_invalid='Вкажіть ім’я, правильний email і повідомлення.',
+  form_err='Не вдалося надіслати повідомлення. Напишіть нам на mbrnvwork@gmail.com.',
+  footer_privacy='Політика конфіденційності',
+  types=[('android','Застосунок для Android'),('windows','Застосунок для Windows'),('macos','Застосунок для macOS'),('web','Сайт або вебзастосунок'),('extension','Розширення для браузера'),('license','Купівля або ліцензія продукту'),('other','Інше')],
+  services=[
+   ('smartphone','Застосунки для Android','Нативні застосунки на Kotlin і Jetpack Compose з публікацією в Google Play.','android'),
+   ('monitor','Застосунки для Windows','Швидкі нативні програми для Windows 10 і 11 з публікацією в Microsoft Store.','windows'),
+   ('laptop','Застосунки для macOS','Нативні десктопні інструменти, що природно виглядають на Mac.','macos'),
+   ('globe','Сайти й вебзастосунки','Швидкі багатомовні сайти й вебінструменти, готові до Google.','web'),
+   ('puzzle','Розширення для браузера','Легкі розширення для Chrome і Edge для щоденних задач.','extension'),
+   ('package','Готові продукти','Купіть або ліцензуйте один із наших застосунків для свого бізнесу.','license'),
+  ],
+  steps=[('lightbulb','Ідея','Визначаємо мету, платформи та ключові функції.'),
+         ('pen-tool','Дизайн','Зрозумілі сценарії та інтерфейси під кожну платформу.'),
+         ('code-xml','Розробка','Чистий, швидкий код і регулярні робочі збірки, які можна спробувати.'),
+         ('rocket','Запуск і підтримка','Сторінки в магазинах, перевірка релізу та подальші оновлення.')],
+  products=dict(
+   converter=dict(desc='Швидкий конвертер валют: 77 валют і 19 криптовалют, працює офлайн.',
+                  badges=[('Web','available'),('Android','soon_play')], cta='Відкрити вебверсію', alt='Вебверсія BRNV Currency Converter'),
+   looper=dict(desc='Перетворює кілька треків на безшовний мікс від 15 хвилин до 10 годин. Повністю офлайн.',
+               badges=[('Windows','available_ms')], cta='Завантажити з Microsoft Store', alt='Редактор таймлайну BRNV Audio Looper'),
+   shortcuts=dict(desc='Друкуйте менше: короткі коди розгортаються в повний текст будь-де у Windows.'),
+   family=dict(desc='Спокійні нагадування бути на зв’язку з близькими — з урахуванням часових поясів.'),
+  ),
+  badge_soon_play='Незабаром у Google Play', badge_available_ms='Доступно в Microsoft Store',
+  privacy_title='Політика конфіденційності', privacy_back='На головну',
+  privacy_body="""<p>Оновлено: 20 грудня 2026 року.</p>
+<h2>Що збирає цей сайт</h2>
+<p>Сайт не використовує аналітику, рекламу чи файли cookie для відстеження.</p>
+<p>Коли ви надсилаєте форму, введені дані (ім’я, email, тип проєкту та повідомлення) надходять нам на пошту через сервіс FormSubmit (formsubmit.co). Ми використовуємо їх лише для відповіді на ваш запит і нікому не передаємо.</p>
+<h2>Наші застосунки</h2>
+<p>Кожен застосунок BRNV має власну політику конфіденційності — на його сторінці в магазині або на сайті.</p>
+<h2>Ваші права</h2>
+<p>Ви можете попросити видалити надіслане повідомлення, написавши на <a href="mailto:mbrnvwork@gmail.com">mbrnvwork@gmail.com</a>.</p>""",
+ ),
+}
+
+PRODUCTS = [
+ dict(key='converter', name='BRNV Currency Converter', platforms='web,android', icon='icon-converter.webp',
+      shot='converter-web.webp', url='https://brnvconverter.com'),
+ dict(key='looper', name='BRNV Audio Looper', platforms='windows', icon='icon-audio-looper.webp',
+      shot='audio-looper.webp', url='https://apps.microsoft.com/search?query=BRNV%20Audio%20Looper'),
+]
+INDEV = [
+ dict(key='shortcuts', name='BRNV Text Shortcuts', platforms='windows', icon='icon-text-shortcuts.svg', label='Windows'),
+ dict(key='family', name='Family Call Reminder', platforms='android', icon='icon-family-call-reminder.svg', label='Android'),
+]
+
+e = html.escape
+
+def services_html(t):
+    out = []
+    for ic, title, desc, typ in t['services']:
+        out.append(f'''      <article class="reveal card p-6 flex flex-col justify-between gap-6 transition-colors hover:bg-surface-high hover:border-accent/40">
+        <div class="flex flex-col gap-4">
+          <span class="icon-tile">{icon(ic)}</span>
+          <div class="flex flex-col gap-1.5">
+            <h3 class="font-head text-title-lg">{e(title)}</h3>
+            <p class="text-body-md text-muted text-pretty">{e(desc)}</p>
+          </div>
+        </div>
+        <a href="#contact" data-type="{typ}" class="inline-flex items-center gap-1.5 text-label-lg text-accent hover:gap-2.5 transition-all self-start">{e(t['discuss'])} <span class="text-[16px]">{icon('arrow-right')}</span></a>
+      </article>''')
+    return '\n'.join(out)
+
+def badge(t, plat, kind):
+    if kind == 'available':
+        return f'<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-teal/10 text-teal text-label-sm"><span class="w-1.5 h-1.5 rounded-full bg-teal" aria-hidden="true"></span>{plat} · {e(t["available"])}</span>'
+    if kind == 'available_ms':
+        return f'<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-teal/10 text-teal text-label-sm"><span class="w-1.5 h-1.5 rounded-full bg-teal" aria-hidden="true"></span>{plat} · {e(t["badge_available_ms"])}</span>'
+    return f'<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-high text-muted text-label-sm">{plat} · {e(t["badge_soon_play"])}</span>'
+
+def products_html(t, root):
+    out = []
+    for i, p in enumerate(PRODUCTS):
+        d = t['products'][p['key']]
+        badges = '\n'.join('                ' + badge(t, pl, k) for pl, k in d['badges'])
+        order = 'lg:order-last' if i % 2 else ''
+        out.append(f'''      <article data-platforms="{p['platforms']}" class="tilt reveal rounded-xl bg-surface border border-line p-6 lg:p-8">
+        <div class="glare" aria-hidden="true"></div>
+        <div class="relative grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-5 flex flex-col gap-5">
+            <img src="{root}assets/img/{p['icon']}" width="56" height="56" alt="" class="w-14 h-14 rounded-md" loading="lazy">
+            <div class="flex flex-col gap-2">
+              <h3 class="font-head text-headline-md">{e(p['name'])}</h3>
+              <p class="text-body-lg text-muted text-pretty">{e(d['desc'])}</p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+{badges}
+            </div>
+            <a href="{p['url']}" class="btn-primary px-6 py-3 self-start" target="_blank" rel="noopener">{e(d['cta'])} <span class="text-[16px]">{icon('external-link')}</span></a>
+          </div>
+          <div class="lg:col-span-7 {order}">
+            <img src="{root}assets/img/{p['shot']}" width="1600" height="900" alt="{e(d['alt'])}" class="w-full h-auto rounded-lg border border-line" loading="lazy">
+          </div>
+        </div>
+      </article>''')
+    return '\n'.join(out)
+
+def indev_html(t, root):
+    out = []
+    for p in INDEV:
+        d = t['products'][p['key']]
+        out.append(f'''        <article data-platforms="{p['platforms']}" class="reveal card p-5 flex items-start gap-4">
+          <img src="{root}assets/img/{p['icon']}" width="48" height="48" alt="" class="w-12 h-12 rounded-md shrink-0" loading="lazy">
+          <div class="flex flex-col gap-1 min-w-0">
+            <div class="flex flex-wrap items-center gap-2">
+              <h4 class="font-head text-title-md">{e(p['name'])}</h4>
+              <span class="px-2.5 py-0.5 rounded-full bg-surface-high text-muted text-label-sm">{p['label']} · {e(t['coming'])}</span>
+            </div>
+            <p class="text-body-md text-muted text-pretty">{e(d['desc'])}</p>
+          </div>
+        </article>''')
+    return '\n'.join(out)
+
+def steps_html(t):
+    out = []
+    for n, (ic, title, desc) in enumerate(t['steps'], 1):
+        out.append(f'''      <li class="reveal card p-6 flex flex-col gap-4">
+        <div class="flex items-center justify-between"><span class="icon-tile">{icon(ic)}</span><span class="font-head text-headline-md text-line">0{n}</span></div>
+        <h3 class="font-head text-title-lg">{e(title)}</h3>
+        <p class="text-body-md text-muted text-pretty">{e(desc)}</p>
+      </li>''')
+    return '\n'.join(out)
+
+def jsonld(t, lang):
+    return json.dumps({
+      "@context": "https://schema.org",
+      "@graph": [
+        {"@type": "Organization", "@id": BASE + "/#org", "name": "BRNV Apps", "url": BASE + "/",
+         "logo": BASE + "/assets/img/apple-touch-icon.png", "email": "mbrnvwork@gmail.com",
+         "slogan": t['hero_title'], "founder": {"@type": "Person", "name": "Maksym Baranovych"}, "sameAs": ["https://github.com/Barik421", "https://brnvconverter.com"]},
+        {"@type": "WebSite", "@id": BASE + "/#site", "url": BASE + "/", "name": "BRNV Apps", "inLanguage": ["en", "uk"], "publisher": {"@id": BASE + "/#org"}},
+        {"@type": "WebApplication", "name": "BRNV Currency Converter", "url": "https://brnvconverter.com", "applicationCategory": "FinanceApplication", "operatingSystem": "Web, Android", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "author": {"@id": BASE + "/#org"}},
+        {"@type": "SoftwareApplication", "name": "BRNV Audio Looper", "applicationCategory": "MultimediaApplication", "operatingSystem": "Windows 10, Windows 11", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "author": {"@id": BASE + "/#org"}},
+      ]}, ensure_ascii=False)
+
+def fill(tpl, vals):
+    tpl = re.sub(r'\{\{icon:([a-z0-9-]+)\}\}', lambda m: icon(m.group(1)), tpl)
+    def rep(m):
+        k = m.group(1)
+        if k not in vals: sys.exit(f'missing key {k}')
+        return vals[k]
+    return re.sub(r'\{\{([a-z0-9_]+)\}\}', rep, tpl)
+
+ON = 'bg-accent text-bg'
+OFF = 'text-muted hover:text-ink transition-colors'
+
+def page_vals(lang):
+    t = T[lang]
+    root = '' if lang == 'en' else '../'
+    v = {k: (e(x) if isinstance(x, str) else x) for k, x in t.items()}
+    # JS strings must not be HTML-escaped twice; they go inside a JS string literal
+    for k in ('form_err', 'form_invalid', 'form_sending'):
+        v[k] = t[k].replace('\\', '\\\\').replace('"', '\\"')
+    v.update(lang=lang, root=root, base=BASE, v=V,
+             canonical=BASE + ('/' if lang == 'en' else '/uk/'),
+             home='./' if lang == 'en' else './',
+             en_href=('./' if lang == 'en' else '../'), uk_href=('uk/' if lang == 'en' else './'),
+             en_cls=ON if lang == 'en' else OFF, uk_cls=ON if lang == 'uk' else OFF,
+             en_cur='aria-current="page"' if lang == 'en' else '', uk_cur='aria-current="page"' if lang == 'uk' else '',
+             privacy_href='privacy.html', font_sub='latin' if lang == 'en' else 'cyrillic')
+    return t, v, root
+
+def build_index(lang):
+    t, v, root = page_vals(lang)
+    v['services'] = services_html(t)
+    v['products'] = products_html(t, root)
+    v['indev'] = indev_html(t, root)
+    v['steps'] = steps_html(t)
+    v['hero_title_html'] = ' '.join(f'<span class="whitespace-nowrap">{e(w)}</span>' for w in t['hero_title'].split(' '))
+    v['type_options'] = '\n'.join(f'              <option value="{k}">{e(lbl)}</option>' for k, lbl in t['types'])
+    v['jsonld'] = jsonld(t, lang)
+    tpl = open(f'{SRC}/index.tpl.html').read()
+    return fill(tpl, v)
+
+def build_privacy(lang):
+    t, v, root = page_vals(lang)
+    v['privacy_body'] = t['privacy_body']
+    v['canonical'] = BASE + ('/privacy.html' if lang == 'en' else '/uk/privacy.html')
+    v['en_href'] = 'privacy.html' if lang == 'en' else '../privacy.html'
+    v['uk_href'] = 'uk/privacy.html' if lang == 'en' else 'privacy.html'
+    tpl = open(f'{SRC}/privacy.tpl.html').read()
+    return fill(tpl, v)
+
+def main():
+    os.makedirs(f'{OUT}/uk', exist_ok=True)
+    os.makedirs(f'{OUT}/assets/js', exist_ok=True)
+    os.makedirs(f'{OUT}/assets/css', exist_ok=True)
+    for lang, path in (('en', 'index.html'), ('uk', 'uk/index.html')):
+        open(f'{OUT}/{path}', 'w').write(build_index(lang))
+    for lang, path in (('en', 'privacy.html'), ('uk', 'uk/privacy.html')):
+        open(f'{OUT}/{path}', 'w').write(build_privacy(lang))
+    shutil.copy(f'{SRC}/site.js', f'{OUT}/assets/js/site.js')
+    shutil.copytree(f'{SRC}/fonts', f'{OUT}/assets/fonts', dirs_exist_ok=True)
+    shutil.copytree(f'{SRC}/img', f'{OUT}/assets/img', dirs_exist_ok=True)
+    shutil.copy(f'{SRC}/favicon.svg', f'{OUT}/favicon.svg')
+    open(f'{OUT}/robots.txt', 'w').write(f'User-agent: *\nAllow: /\n\nSitemap: {BASE}/sitemap.xml\n')
+    urls = [('/', '/uk/'), ('/privacy.html', '/uk/privacy.html')]
+    sm = ['<?xml version="1.0" encoding="UTF-8"?>',
+          '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">']
+    for en, uk in urls:
+        for loc in (en, uk):
+            sm.append(f'  <url><loc>{BASE}{loc}</loc><lastmod>2026-12-20</lastmod>'
+                      f'<xhtml:link rel="alternate" hreflang="en" href="{BASE}{en}"/>'
+                      f'<xhtml:link rel="alternate" hreflang="uk" href="{BASE}{uk}"/></url>')
+    sm.append('</urlset>')
+    open(f'{OUT}/sitemap.xml', 'w').write('\n'.join(sm) + '\n')
+    open(f'{OUT}/.nojekyll', 'w').write('')
+    subprocess.run([os.path.join(SRC, 'node_modules/.bin/tailwindcss'), '-c', f'{SRC}/tailwind.config.js',
+                    '-i', f'{SRC}/input.css', '-o', f'{OUT}/assets/css/site.css', '--minify'], check=True)
+    print('built', BASE)
+
+if __name__ == '__main__':
+    main()
