@@ -18,12 +18,12 @@ def icon(name):
 T = {
  'en': dict(
   meta_title='BRNV Apps — Software studio. Any idea. Any platform.',
-  meta_desc='BRNV Apps designs, builds and launches apps for Android, Windows, macOS and the web — custom projects, ready-made products and licensing.',
+  meta_desc='BRNV Apps designs, builds and launches apps for Android, iOS, Windows, macOS and the web — custom projects, ready-made products and licensing.',
   og_locale='en_US', skip='Skip to content', nav_label='Main navigation', lang_label='Language', footer_nav='Footer navigation',
   nav_services='Services', nav_products='Products', nav_how='How we work', nav_about='About', nav_contact='Contact',
   cta_start='Start a project', cta_products='See our products',
   hero_label='Software studio · Open for projects', hero_title='Any idea. Any platform.',
-  hero_sub='We design, build and launch apps for Android, Windows, macOS and the web — from the first sketch to the store listing.',
+  hero_sub='We design, build and launch apps for Android, iOS, Windows, macOS and the web — from the first sketch to the store listing.',
   platforms_label='Platforms we build for',
   alt_looper='BRNV Audio Looper — mix arrangement timeline on Windows', alt_conv_mobile='BRNV Currency Converter on a phone',
   services_title='What we build', services_sub='From the first sketch to the store listing — mobile, desktop and web.',
@@ -36,8 +36,8 @@ T = {
   banner_title="Have an idea? Let's build it.",
   banner_sub='Custom apps, ready-made products, licensing — pricing is discussed individually for each project.',
   about_title='About BRNV Apps',
-  about_body='BRNV Apps is a software studio founded by Maksym Baranovych. We build fast, practical products for everyday work and life — our own apps and client projects, from the first idea to a published app on Android, Windows, macOS and the web.',
-  about_f1='own products — released and in development', about_f2='platforms: Android, Windows, macOS, Web', about_f3='language: we build products for any market and audience', about_f3_big='Any',
+  about_body='BRNV Apps is a software studio founded by Maksym Baranovych. We build fast, practical products for everyday work and life — our own apps and client projects, from the first idea to a published app on Android, iOS, Windows, macOS and the web.',
+  about_f1='own products — released and in development', about_f2='platforms: Android, iOS, Windows, macOS, Web', about_f3='language: we build products for any market and audience', about_f3_big='Any',
   contact_title='Start a project', contact_sub="Tell us what you want to build or license. We'll reply directly to discuss scope and next steps.",
   contact_direct='Direct email',
   form_name='Name', form_email='Email', form_type='Project type', form_msg='Message', form_send='Send',
@@ -46,9 +46,10 @@ T = {
   form_invalid='Please fill in your name, a valid email and a message.',
   form_err='Could not send the message. Please email us at mbrnvwork@gmail.com.',
   footer_privacy='Privacy Policy',
-  types=[('android','Android app'),('windows','Windows app'),('macos','macOS app'),('web','Website or web app'),('extension','Browser extension'),('license','Buy or license a product'),('other','Other')],
+  types=[('android','Android app'),('ios','iOS app'),('windows','Windows app'),('macos','macOS app'),('web','Website or web app'),('extension','Browser extension'),('license','Buy or license a product'),('other','Other')],
   services=[
    ('smartphone','Android apps','Native Kotlin & Jetpack Compose apps, published to Google Play.','android'),
+   ('apple','iOS apps','Native Swift & SwiftUI apps for iPhone and iPad, published to the App Store.','ios'),
    ('monitor','Windows desktop apps','Fast native apps for Windows 10 and 11, published to Microsoft Store.','windows'),
    ('laptop','macOS apps','Native desktop tools that feel at home on the Mac.','macos'),
    ('globe','Websites & web apps','Fast, SEO-ready, multilingual sites and web tools.','web'),
@@ -81,12 +82,12 @@ T = {
  ),
  'uk': dict(
   meta_title='BRNV Apps — студія розробки. Будь-яка ідея. Будь-яка платформа.',
-  meta_desc='BRNV Apps проєктує, розробляє та запускає застосунки для Android, Windows, macOS і вебу — проєкти на замовлення, готові продукти та ліцензування.',
+  meta_desc='BRNV Apps проєктує, розробляє та запускає застосунки для Android, iOS, Windows, macOS і вебу — проєкти на замовлення, готові продукти та ліцензування.',
   og_locale='uk_UA', skip='Перейти до вмісту', nav_label='Головна навігація', lang_label='Мова', footer_nav='Навігація в підвалі',
   nav_services='Послуги', nav_products='Продукти', nav_how='Як ми працюємо', nav_about='Про нас', nav_contact='Контакти',
   cta_start='Почати проєкт', cta_products='Наші продукти',
   hero_label='Студія розробки · Відкриті до проєктів', hero_title='Будь-яка ідея. Будь-яка платформа.',
-  hero_sub='Проєктуємо, розробляємо та запускаємо застосунки для Android, Windows, macOS і вебу — від першого ескізу до публікації в магазині.',
+  hero_sub='Проєктуємо, розробляємо та запускаємо застосунки для Android, iOS, Windows, macOS і вебу — від першого ескізу до публікації в магазині.',
   platforms_label='Платформи, для яких ми розробляємо',
   alt_looper='BRNV Audio Looper — таймлайн міксу у Windows', alt_conv_mobile='BRNV Currency Converter на телефоні',
   services_title='Що ми створюємо', services_sub='Від першого ескізу до публікації в магазині — мобільні, десктопні й вебзастосунки.',
@@ -99,8 +100,8 @@ T = {
   banner_title='Є ідея? Втілимо її разом.',
   banner_sub='Застосунки на замовлення, готові продукти, ліцензування — вартість обговорюємо окремо для кожного проєкту.',
   about_title='Про BRNV Apps',
-  about_body='BRNV Apps — студія розробки. Ми створюємо швидкі й практичні продукти для роботи та повсякдення — власні застосунки й проєкти клієнтів, від першої ідеї до опублікованого застосунку на Android, Windows, macOS і в вебі.',
-  about_f1='власні продукти — випущені та в розробці', about_f2='платформи: Android, Windows, macOS, Web', about_f3='мова: створюємо продукти для будь-якого ринку й аудиторії', about_f3_big='Будь-яка',
+  about_body='BRNV Apps — студія розробки. Ми створюємо швидкі й практичні продукти для роботи та повсякдення — власні застосунки й проєкти клієнтів, від першої ідеї до опублікованого застосунку на Android, iOS, Windows, macOS і в вебі.',
+  about_f1='власні продукти — випущені та в розробці', about_f2='платформи: Android, iOS, Windows, macOS, Web', about_f3='мова: створюємо продукти для будь-якого ринку й аудиторії', about_f3_big='Будь-яка',
   contact_title='Почати проєкт', contact_sub='Розкажіть, що ви хочете створити або ліцензувати. Ми відповімо напряму, щоб обговорити обсяг і наступні кроки.',
   contact_direct='Пошта напряму',
   form_name='Ім’я', form_email='Email', form_type='Тип проєкту', form_msg='Повідомлення', form_send='Надіслати',
@@ -109,9 +110,10 @@ T = {
   form_invalid='Вкажіть ім’я, правильний email і повідомлення.',
   form_err='Не вдалося надіслати повідомлення. Напишіть нам на mbrnvwork@gmail.com.',
   footer_privacy='Політика конфіденційності',
-  types=[('android','Застосунок для Android'),('windows','Застосунок для Windows'),('macos','Застосунок для macOS'),('web','Сайт або вебзастосунок'),('extension','Розширення для браузера'),('license','Купівля або ліцензія продукту'),('other','Інше')],
+  types=[('android','Застосунок для Android'),('ios','Застосунок для iOS'),('windows','Застосунок для Windows'),('macos','Застосунок для macOS'),('web','Сайт або вебзастосунок'),('extension','Розширення для браузера'),('license','Купівля або ліцензія продукту'),('other','Інше')],
   services=[
    ('smartphone','Застосунки для Android','Нативні застосунки на Kotlin і Jetpack Compose з публікацією в Google Play.','android'),
+   ('apple','Застосунки для iOS','Нативні застосунки на Swift і SwiftUI для iPhone та iPad з публікацією в App Store.','ios'),
    ('monitor','Застосунки для Windows','Швидкі нативні програми для Windows 10 і 11 з публікацією в Microsoft Store.','windows'),
    ('laptop','Застосунки для macOS','Нативні десктопні інструменти, що природно виглядають на Mac.','macos'),
    ('globe','Сайти й вебзастосунки','Швидкі багатомовні сайти й вебінструменти, готові до Google.','web'),
@@ -160,7 +162,8 @@ e = html.escape
 def services_html(t):
     out = []
     for ic, title, desc, typ in t['services']:
-        out.append(f'''      <article class="reveal card p-6 flex flex-col justify-between gap-6 transition-colors hover:bg-surface-high hover:border-accent/40">
+        wide = ' md:col-span-2' if typ == 'license' else ''
+        out.append(f'''      <article class="reveal card{wide} p-6 flex flex-col justify-between gap-6 transition-colors hover:bg-surface-high hover:border-accent/40">
         <div class="flex flex-col gap-4">
           <span class="icon-tile">{icon(ic)}</span>
           <div class="flex flex-col gap-1.5">

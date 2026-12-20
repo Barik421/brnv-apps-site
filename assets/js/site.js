@@ -13,27 +13,6 @@
     rev.forEach(function (el) { io.observe(el); });
   } else { rev.forEach(function (el) { el.classList.add('in'); }); }
 
-  /* Product filter */
-  var chips = document.querySelectorAll('[data-filter]');
-  var cards = document.querySelectorAll('[data-platforms]');
-  var inDev = document.getElementById('in-dev');
-  var devCards = document.querySelectorAll('#in-dev-grid [data-platforms]');
-  var empty = document.getElementById('products-empty');
-  chips.forEach(function (chip) {
-    chip.addEventListener('click', function () {
-      var f = chip.getAttribute('data-filter');
-      chips.forEach(function (c) { c.setAttribute('aria-pressed', c === chip ? 'true' : 'false'); });
-      var shown = 0, shownDev = 0;
-      cards.forEach(function (c) {
-        var ok = f === 'all' || c.getAttribute('data-platforms').split(',').indexOf(f) > -1;
-        c.hidden = !ok; if (ok) shown++;
-      });
-      devCards.forEach(function (c) { if (!c.hidden) shownDev++; });
-      if (inDev) inDev.hidden = shownDev === 0;
-      if (empty) empty.hidden = shown > 0;
-    });
-  });
-
   /* Preselect project type from "Discuss" links */
   var sel = document.getElementById('project-type');
   document.querySelectorAll('a[data-type]').forEach(function (a) {
@@ -106,10 +85,15 @@
     h1.addEventListener('mousemove', function (e) {
       chars.forEach(function (c) {
         var r = c.getBoundingClientRect();
-        var dist = Math.hypot(e.clientX - (r.left + r.width / 2), e.clientY - (r.top + r.height / 2));
-        var k = Math.max(0, 1 - dist / 90);
-        c.style.transform = k ? 'translateY(' + (-8 * k).toFixed(1) + 'px)' : '';
-        c.style.color = k > 0.35 ? '#A9A3E8' : '';
+        var dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height / 2);
+        var k = Math.max(0, 1 - Math.hypot(dx, dy) / 150);
+        k = k * k * (3 - 2 * k);
+        if (!k) { c.style.transform = ''; c.style.color = ''; return; }
+        var push = -dx / 150;
+        c.style.transform = 'translate(' + (push * 10 * k).toFixed(1) + 'px,' + (-22 * k).toFixed(1) + 'px)' +
+          ' scale(' + (1 + 0.32 * k).toFixed(3) + ',' + (1 + 0.18 * k).toFixed(3) + ')' +
+          ' rotate(' + (push * 14 * k).toFixed(1) + 'deg) skewX(' + (push * -12 * k).toFixed(1) + 'deg)';
+        c.style.color = k > 0.25 ? (k > 0.6 ? '#7F77DD' : '#A9A3E8') : '';
       });
     });
     h1.addEventListener('mouseleave', function () { chars.forEach(function (c) { c.style.transform = ''; c.style.color = ''; }); });
