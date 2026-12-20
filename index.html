@@ -22,8 +22,8 @@
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 <link rel="preload" href="assets/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/site.css?v=734695">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://barik421.github.io/brnv-apps-site/#org", "name": "BRNV Apps", "url": "https://barik421.github.io/brnv-apps-site/", "logo": "https://barik421.github.io/brnv-apps-site/assets/img/apple-touch-icon.png", "email": "mbrnvwork@gmail.com", "slogan": "Any idea. Any platform.", "founder": {"@type": "Person", "name": "Maksym Baranovych"}, "sameAs": ["https://github.com/Barik421", "https://brnvconverter.com"]}, {"@type": "WebSite", "@id": "https://barik421.github.io/brnv-apps-site/#site", "url": "https://barik421.github.io/brnv-apps-site/", "name": "BRNV Apps", "inLanguage": ["en", "uk"], "publisher": {"@id": "https://barik421.github.io/brnv-apps-site/#org"}}, {"@type": "WebApplication", "name": "BRNV Currency Converter", "url": "https://brnvconverter.com", "applicationCategory": "FinanceApplication", "operatingSystem": "Web, Android", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "author": {"@id": "https://barik421.github.io/brnv-apps-site/#org"}}, {"@type": "SoftwareApplication", "name": "BRNV Audio Looper", "applicationCategory": "MultimediaApplication", "operatingSystem": "Windows 10, Windows 11", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "author": {"@id": "https://barik421.github.io/brnv-apps-site/#org"}}]}</script>
+<link rel="stylesheet" href="assets/css/site.css?v=735025">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://barik421.github.io/brnv-apps-site/#org", "name": "BRNV Apps", "url": "https://barik421.github.io/brnv-apps-site/", "logo": "https://barik421.github.io/brnv-apps-site/assets/img/apple-touch-icon.png", "email": "mbrnvwork@gmail.com", "slogan": "Any idea. Any platform.", "founder": {"@type": "Person", "name": "Maksym Baranovych"}, "sameAs": ["https://github.com/Barik421", "https://brnvconverter.com"]}, {"@type": "WebSite", "@id": "https://barik421.github.io/brnv-apps-site/#site", "url": "https://barik421.github.io/brnv-apps-site/", "name": "BRNV Apps", "inLanguage": ["en", "uk"], "publisher": {"@id": "https://barik421.github.io/brnv-apps-site/#org"}}, {"@type": "WebApplication", "name": "BRNV Currency Converter", "url": "https://brnvconverter.com", "applicationCategory": "FinanceApplication", "operatingSystem": "Web, Android", "sameAs": ["https://play.google.com/store/apps/details?id=com.brnv.currencyconverter"], "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "author": {"@id": "https://barik421.github.io/brnv-apps-site/#org"}}, {"@type": "SoftwareApplication", "name": "BRNV Audio Looper", "applicationCategory": "MultimediaApplication", "operatingSystem": "Windows 10, Windows 11", "url": "https://apps.microsoft.com/detail/9P2VDFWF67MS", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "author": {"@id": "https://barik421.github.io/brnv-apps-site/#org"}}]}</script>
 </head>
 <body>
 <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 btn-primary px-4 py-2">Skip to content</a>
@@ -140,8 +140,20 @@
             </div>
             <img src="assets/img/audio-looper.webp" width="1600" height="900" alt="BRNV Audio Looper — mix arrangement timeline on Windows" class="w-full h-auto block" fetchpriority="high">
           </figure>
-          <figure class="absolute -bottom-2 right-0 sm:-bottom-6 w-[30%] max-w-[170px] rounded-[22px] border-[5px] border-surface-top overflow-hidden shadow-2xl shadow-black/60 bg-bg">
-            <img src="assets/img/converter-mobile.webp" width="600" height="1231" alt="BRNV Currency Converter on a phone" class="w-full h-auto block">
+          <figure class="absolute -bottom-4 right-0 sm:-bottom-8 w-[64%] max-w-[330px] rounded-lg border border-line bg-[#141122]/95 backdrop-blur shadow-2xl shadow-black/60 overflow-hidden" aria-hidden="true">
+            <div class="flex items-center justify-between px-4 h-8 bg-surface-high border-b border-line">
+              <span class="flex gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-line"></span><span class="w-2.5 h-2.5 rounded-full bg-line"></span><span class="w-2.5 h-2.5 rounded-full bg-line"></span></span>
+              <span class="font-mono text-[11px] text-muted">BrnvApp.kt</span>
+            </div>
+<pre class="px-4 py-3 font-mono text-[11px] sm:text-[12px] leading-[1.7] text-ink overflow-hidden"><span class="text-teal">@Composable</span>
+<span class="text-accent">fun</span> <span class="text-[#FFD1AA]">BrnvApp</span>(idea: <span class="text-[#FFD1AA]">Idea</span>) {
+  <span class="text-accent">val</span> app = Studio.build(idea)
+  app.launch(
+    Android, Windows,
+    MacOS, Web
+  )
+}
+<span class="text-muted/70">// Any idea. Any platform.</span></pre>
           </figure>
         </div>
       </div>
@@ -410,16 +422,17 @@
         <div class="glare" aria-hidden="true"></div>
         <div class="relative grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
           <div class="lg:col-span-5 flex flex-col gap-5">
-            <img src="assets/img/icon-converter.webp" width="56" height="56" alt="" class="w-14 h-14 rounded-md" loading="lazy">
+            <img src="assets/img/icon-converter.svg" width="56" height="56" alt="" class="w-14 h-14 rounded-md" loading="lazy">
             <div class="flex flex-col gap-2">
               <h3 class="font-head text-headline-md">BRNV Currency Converter</h3>
               <p class="text-body-lg text-muted text-pretty">Fast currency converter: 77 currencies + 19 cryptocurrencies, works offline.</p>
             </div>
             <div class="flex flex-wrap gap-2">
                 <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-teal/10 text-teal text-label-sm"><span class="w-1.5 h-1.5 rounded-full bg-teal" aria-hidden="true"></span>Web · Available</span>
-                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-high text-muted text-label-sm">Android · Coming soon to Google Play</span>
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-teal/10 text-teal text-label-sm"><span class="w-1.5 h-1.5 rounded-full bg-teal" aria-hidden="true"></span>Android · Available on Google Play</span>
             </div>
-            <a href="https://brnvconverter.com" class="btn-primary px-6 py-3 self-start" target="_blank" rel="noopener">Open web app <span class="text-[16px]"><svg class="ico" aria-hidden="true" focusable="false"
+            <div class="flex flex-wrap gap-3">
+              <a href="https://brnvconverter.com" class="btn-primary px-6 py-3" target="_blank" rel="noopener">Open web app <span class="text-[16px]"><svg class="ico" aria-hidden="true" focusable="false"
  
   xmlns="http://www.w3.org/2000/svg"
  
@@ -435,6 +448,23 @@
   <path d="M10 14 21 3" />
   <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
 </svg></span></a>
+              <a href="https://play.google.com/store/apps/details?id=com.brnv.currencyconverter" class="btn-secondary px-6 py-3" target="_blank" rel="noopener">Google Play <span class="text-[16px]"><svg class="ico" aria-hidden="true" focusable="false"
+ 
+  xmlns="http://www.w3.org/2000/svg"
+ 
+ 
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M15 3h6v6" />
+  <path d="M10 14 21 3" />
+  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+</svg></span></a>
+            </div>
           </div>
           <div class="lg:col-span-7 ">
             <img src="assets/img/converter-web.webp" width="1600" height="900" alt="BRNV Currency Converter web app" class="w-full h-auto rounded-lg border border-line" loading="lazy">
@@ -453,7 +483,8 @@
             <div class="flex flex-wrap gap-2">
                 <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-teal/10 text-teal text-label-sm"><span class="w-1.5 h-1.5 rounded-full bg-teal" aria-hidden="true"></span>Windows · Available on Microsoft Store</span>
             </div>
-            <a href="https://apps.microsoft.com/search?query=BRNV%20Audio%20Looper" class="btn-primary px-6 py-3 self-start" target="_blank" rel="noopener">Get it on Microsoft Store <span class="text-[16px]"><svg class="ico" aria-hidden="true" focusable="false"
+            <div class="flex flex-wrap gap-3">
+              <a href="https://apps.microsoft.com/detail/9P2VDFWF67MS" class="btn-primary px-6 py-3" target="_blank" rel="noopener">Get it on Microsoft Store <span class="text-[16px]"><svg class="ico" aria-hidden="true" focusable="false"
  
   xmlns="http://www.w3.org/2000/svg"
  
@@ -469,6 +500,7 @@
   <path d="M10 14 21 3" />
   <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
 </svg></span></a>
+            </div>
           </div>
           <div class="lg:col-span-7 lg:order-last">
             <img src="assets/img/audio-looper.webp" width="1600" height="900" alt="BRNV Audio Looper timeline editor" class="w-full h-auto rounded-lg border border-line" loading="lazy">
@@ -758,6 +790,6 @@
 </footer>
 
 <script>window.BRNV={formErr:"Could not send the message. Please email us at mbrnvwork@gmail.com.",formInvalid:"Please fill in your name, a valid email and a message.",sending:"Sending…"};</script>
-<script src="assets/js/site.js?v=734695" defer></script>
+<script src="assets/js/site.js?v=735025" defer></script>
 </body>
 </html>

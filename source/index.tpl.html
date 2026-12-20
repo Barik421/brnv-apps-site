@@ -82,8 +82,20 @@
             </div>
             <img src="{{root}}assets/img/audio-looper.webp" width="1600" height="900" alt="{{alt_looper}}" class="w-full h-auto block" fetchpriority="high">
           </figure>
-          <figure class="absolute -bottom-2 right-0 sm:-bottom-6 w-[30%] max-w-[170px] rounded-[22px] border-[5px] border-surface-top overflow-hidden shadow-2xl shadow-black/60 bg-bg">
-            <img src="{{root}}assets/img/converter-mobile.webp" width="600" height="1231" alt="{{alt_conv_mobile}}" class="w-full h-auto block">
+          <figure class="absolute -bottom-4 right-0 sm:-bottom-8 w-[64%] max-w-[330px] rounded-lg border border-line bg-[#141122]/95 backdrop-blur shadow-2xl shadow-black/60 overflow-hidden" aria-hidden="true">
+            <div class="flex items-center justify-between px-4 h-8 bg-surface-high border-b border-line">
+              <span class="flex gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-line"></span><span class="w-2.5 h-2.5 rounded-full bg-line"></span><span class="w-2.5 h-2.5 rounded-full bg-line"></span></span>
+              <span class="font-mono text-[11px] text-muted">BrnvApp.kt</span>
+            </div>
+<pre class="px-4 py-3 font-mono text-[11px] sm:text-[12px] leading-[1.7] text-ink overflow-hidden"><span class="text-teal">@Composable</span>
+<span class="text-accent">fun</span> <span class="text-[#FFD1AA]">BrnvApp</span>(idea: <span class="text-[#FFD1AA]">Idea</span>) {
+  <span class="text-accent">val</span> app = Studio.build(idea)
+  app.launch(
+    Android, Windows,
+    MacOS, Web
+  )
+}
+<span class="text-muted/70">// Any idea. Any platform.</span></pre>
           </figure>
         </div>
       </div>

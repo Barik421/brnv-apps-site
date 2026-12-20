@@ -61,13 +61,14 @@ T = {
          ('rocket','Launch & support','Store listings, release checks and ongoing updates.')],
   products=dict(
    converter=dict(desc='Fast currency converter: 77 currencies + 19 cryptocurrencies, works offline.',
-                  badges=[('Web','available'),('Android','soon_play')], cta='Open web app', alt='BRNV Currency Converter web app'),
+                  badges=[('Web','available'),('Android','available_play')], alt='BRNV Currency Converter web app'),
    looper=dict(desc='Turn a few tracks into a seamless mix from 15 minutes to 10 hours. Fully offline.',
-               badges=[('Windows','available_ms')], cta='Get it on Microsoft Store', alt='BRNV Audio Looper timeline editor'),
+               badges=[('Windows','available_ms')], alt='BRNV Audio Looper timeline editor'),
    shortcuts=dict(desc='Type less: expand short codes into full text anywhere in Windows.'),
    family=dict(desc='Calm reminders to keep in touch with the people who matter, across time zones.'),
   ),
-  badge_soon_play='Coming soon to Google Play', badge_available_ms='Available on Microsoft Store',
+  badge_available_play='Available on Google Play', badge_available_ms='Available on Microsoft Store',
+  cta_web='Open web app', cta_play='Google Play', cta_ms='Get it on Microsoft Store',
   privacy_title='Privacy Policy', privacy_back='Back to home',
   privacy_body="""<p>Last updated: 20 December 2026.</p>
 <h2>What this website collects</h2>
@@ -123,13 +124,14 @@ T = {
          ('rocket','Запуск і підтримка','Сторінки в магазинах, перевірка релізу та подальші оновлення.')],
   products=dict(
    converter=dict(desc='Швидкий конвертер валют: 77 валют і 19 криптовалют, працює офлайн.',
-                  badges=[('Web','available'),('Android','soon_play')], cta='Відкрити вебверсію', alt='Вебверсія BRNV Currency Converter'),
+                  badges=[('Web','available'),('Android','available_play')], alt='Вебверсія BRNV Currency Converter'),
    looper=dict(desc='Перетворює кілька треків на безшовний мікс від 15 хвилин до 10 годин. Повністю офлайн.',
-               badges=[('Windows','available_ms')], cta='Завантажити з Microsoft Store', alt='Редактор таймлайну BRNV Audio Looper'),
+               badges=[('Windows','available_ms')], alt='Редактор таймлайну BRNV Audio Looper'),
    shortcuts=dict(desc='Друкуйте менше: короткі коди розгортаються в повний текст будь-де у Windows.'),
    family=dict(desc='Спокійні нагадування бути на зв’язку з близькими — з урахуванням часових поясів.'),
   ),
-  badge_soon_play='Незабаром у Google Play', badge_available_ms='Доступно в Microsoft Store',
+  badge_available_play='Доступно в Google Play', badge_available_ms='Доступно в Microsoft Store',
+  cta_web='Відкрити вебверсію', cta_play='Google Play', cta_ms='Завантажити з Microsoft Store',
   privacy_title='Політика конфіденційності', privacy_back='На головну',
   privacy_body="""<p>Оновлено: 20 грудня 2026 року.</p>
 <h2>Що збирає цей сайт</h2>
@@ -143,10 +145,10 @@ T = {
 }
 
 PRODUCTS = [
- dict(key='converter', name='BRNV Currency Converter', platforms='web,android', icon='icon-converter.webp',
-      shot='converter-web.webp', url='https://brnvconverter.com'),
+ dict(key='converter', name='BRNV Currency Converter', platforms='web,android', icon='icon-converter.svg',
+      shot='converter-web.webp', links=[('cta_web', 'https://brnvconverter.com'), ('cta_play', 'https://play.google.com/store/apps/details?id=com.brnv.currencyconverter')]),
  dict(key='looper', name='BRNV Audio Looper', platforms='windows', icon='icon-audio-looper.webp',
-      shot='audio-looper.webp', url='https://apps.microsoft.com/search?query=BRNV%20Audio%20Looper'),
+      shot='audio-looper.webp', links=[('cta_ms', 'https://apps.microsoft.com/detail/9P2VDFWF67MS')]),
 ]
 INDEV = [
  dict(key='shortcuts', name='BRNV Text Shortcuts', platforms='windows', icon='icon-text-shortcuts.svg', label='Windows'),
@@ -173,9 +175,9 @@ def services_html(t):
 def badge(t, plat, kind):
     if kind == 'available':
         return f'<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-teal/10 text-teal text-label-sm"><span class="w-1.5 h-1.5 rounded-full bg-teal" aria-hidden="true"></span>{plat} · {e(t["available"])}</span>'
-    if kind == 'available_ms':
-        return f'<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-teal/10 text-teal text-label-sm"><span class="w-1.5 h-1.5 rounded-full bg-teal" aria-hidden="true"></span>{plat} · {e(t["badge_available_ms"])}</span>'
-    return f'<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-high text-muted text-label-sm">{plat} · {e(t["badge_soon_play"])}</span>'
+    if kind in ('available_ms', 'available_play'):
+        return f'<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-teal/10 text-teal text-label-sm"><span class="w-1.5 h-1.5 rounded-full bg-teal" aria-hidden="true"></span>{plat} · {e(t["badge_" + kind])}</span>'
+    return f'<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-high text-muted text-label-sm">{plat} · {e(t["coming"])}</span>'
 
 def products_html(t, root):
     out = []
@@ -183,6 +185,7 @@ def products_html(t, root):
         d = t['products'][p['key']]
         badges = '\n'.join('                ' + badge(t, pl, k) for pl, k in d['badges'])
         order = 'lg:order-last' if i % 2 else ''
+        links = '\n'.join(f'''              <a href="{u}" class="{'btn-primary' if j == 0 else 'btn-secondary'} px-6 py-3" target="_blank" rel="noopener">{e(t[k])} <span class="text-[16px]">{icon('external-link')}</span></a>''' for j, (k, u) in enumerate(p['links']))
         out.append(f'''      <article data-platforms="{p['platforms']}" class="tilt reveal rounded-xl bg-surface border border-line p-6 lg:p-8">
         <div class="glare" aria-hidden="true"></div>
         <div class="relative grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
@@ -195,7 +198,9 @@ def products_html(t, root):
             <div class="flex flex-wrap gap-2">
 {badges}
             </div>
-            <a href="{p['url']}" class="btn-primary px-6 py-3 self-start" target="_blank" rel="noopener">{e(d['cta'])} <span class="text-[16px]">{icon('external-link')}</span></a>
+            <div class="flex flex-wrap gap-3">
+{links}
+            </div>
           </div>
           <div class="lg:col-span-7 {order}">
             <img src="{root}assets/img/{p['shot']}" width="1600" height="900" alt="{e(d['alt'])}" class="w-full h-auto rounded-lg border border-line" loading="lazy">
@@ -238,8 +243,8 @@ def jsonld(t, lang):
          "logo": BASE + "/assets/img/apple-touch-icon.png", "email": "mbrnvwork@gmail.com",
          "slogan": t['hero_title'], "founder": {"@type": "Person", "name": "Maksym Baranovych"}, "sameAs": ["https://github.com/Barik421", "https://brnvconverter.com"]},
         {"@type": "WebSite", "@id": BASE + "/#site", "url": BASE + "/", "name": "BRNV Apps", "inLanguage": ["en", "uk"], "publisher": {"@id": BASE + "/#org"}},
-        {"@type": "WebApplication", "name": "BRNV Currency Converter", "url": "https://brnvconverter.com", "applicationCategory": "FinanceApplication", "operatingSystem": "Web, Android", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "author": {"@id": BASE + "/#org"}},
-        {"@type": "SoftwareApplication", "name": "BRNV Audio Looper", "applicationCategory": "MultimediaApplication", "operatingSystem": "Windows 10, Windows 11", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "author": {"@id": BASE + "/#org"}},
+        {"@type": "WebApplication", "name": "BRNV Currency Converter", "url": "https://brnvconverter.com", "applicationCategory": "FinanceApplication", "operatingSystem": "Web, Android", "sameAs": ["https://play.google.com/store/apps/details?id=com.brnv.currencyconverter"], "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "author": {"@id": BASE + "/#org"}},
+        {"@type": "SoftwareApplication", "name": "BRNV Audio Looper", "applicationCategory": "MultimediaApplication", "operatingSystem": "Windows 10, Windows 11", "url": "https://apps.microsoft.com/detail/9P2VDFWF67MS", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "author": {"@id": BASE + "/#org"}},
       ]}, ensure_ascii=False)
 
 def fill(tpl, vals):
