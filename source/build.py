@@ -309,6 +309,7 @@ def fill(tpl, vals):
         return vals[k]
     return re.sub(r'\{\{([a-z0-9_]+)\}\}', rep, tpl)
 
+LOGO_MARK = '<rect x="4" y="4" width="26" height="26" rx="7" fill="#7F77DD"/><polyline points="20,10 12,17 20,24" fill="none" stroke="#0E0C17" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/><rect x="34" y="4" width="26" height="26" rx="7" fill="#3A3466"/><rect x="4" y="34" width="26" height="26" rx="7" fill="#3A3466"/><rect x="34" y="34" width="26" height="26" rx="7" fill="#2DD4BF"/><polyline points="44,40 52,47 44,54" fill="none" stroke="#0E0C17" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>'
 ON = 'bg-accent text-bg'
 OFF = 'text-muted hover:text-ink transition-colors'
 
@@ -325,7 +326,7 @@ def page_vals(lang):
              en_href=('./' if lang == 'en' else '../'), uk_href=('uk/' if lang == 'en' else './'),
              en_cls=ON if lang == 'en' else OFF, uk_cls=ON if lang == 'uk' else OFF,
              en_cur='aria-current="page"' if lang == 'en' else '', uk_cur='aria-current="page"' if lang == 'uk' else '',
-             privacy_href='privacy.html', font_sub='latin' if lang == 'en' else 'cyrillic')
+             privacy_href='privacy.html', font_sub='latin' if lang == 'en' else 'cyrillic', logo_mark=LOGO_MARK)
     return t, v, root
 
 def build_index(lang):
