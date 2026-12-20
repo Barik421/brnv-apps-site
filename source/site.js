@@ -42,6 +42,30 @@
     });
   }
 
+  /* Text Shortcuts concept demo: ";sig" expands into full text */
+  document.querySelectorAll('.sc-demo').forEach(function (d) {
+    var typed = d.querySelector('.sc-typed'), caret = d.querySelector('.sc-caret'), out = d.querySelector('.sc-out');
+    var word = d.getAttribute('data-typed');
+    function final() { typed.textContent = ''; caret.style.display = 'none'; out.classList.remove('hidden'); }
+    if (reduced) { final(); return; }
+    var running = false;
+    function cycle() {
+      typed.textContent = ''; out.classList.add('hidden'); caret.style.display = '';
+      var i = 0;
+      (function type() {
+        if (i < word.length) { typed.textContent += word[i++]; setTimeout(type, 140); return; }
+        setTimeout(function () {
+          final();
+          setTimeout(cycle, 3200);
+        }, 450);
+      })();
+    }
+    var io2 = new IntersectionObserver(function (es) {
+      if (es[0].isIntersecting && !running) { running = true; cycle(); io2.disconnect(); }
+    });
+    io2.observe(d);
+  });
+
   if (!fx) return;
 
   /* Cursor trail: replaces the system cursor (except over form fields) */

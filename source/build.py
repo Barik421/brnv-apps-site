@@ -29,7 +29,7 @@ T = {
   services_title='What we build', services_sub='From the first sketch to the store listing — mobile, desktop and web.',
   discuss='Discuss',
   products_title='Our products', products_sub='Our own apps — proof that we ship real, working software.',
-  filter_label='Filter products by platform', filter_all='All', in_dev_title='In development',
+  filter_label='Filter products by platform', filter_all='All', in_dev_title='Coming next', in_dev_sub='Our biggest releases yet — already in development.', concept='Concept preview', notify='Get early access', in_dev_badge='In development',
   available='Available', coming='Coming soon',
   empty_macos='Our first macOS release is in the workshop. Need a custom macOS app?',
   how_title='How we work',
@@ -65,8 +65,12 @@ T = {
                   badges=[('Web','available'),('Android','available_play')], alt='BRNV Currency Converter web app'),
    looper=dict(desc='Turn a few tracks into a seamless mix from 15 minutes to 10 hours. Fully offline.',
                badges=[('Windows','available_ms')], alt='BRNV Audio Looper timeline editor'),
-   shortcuts=dict(desc='Type less: expand short codes into full text anywhere in Windows.'),
-   family=dict(desc='Calm reminders to keep in touch with the people who matter, across time zones.'),
+   shortcuts=dict(desc='Type less: expand short codes into full text anywhere in Windows.',
+     feats=['Works in every app, fully offline, no account', 'Rich templates with fields: name, date, amount, dropdowns', 'Shared team folders with access roles'],
+     demo_typed=';sig', demo_text=['Best regards,', 'The BRNV Apps team', 'brnvapps.com'], demo_label='Message'),
+   family=dict(desc='Calm reminders to keep in touch with the people who matter, across time zones.',
+     feats=['Reminds you at a good time — for you and for them', 'Birthdays, history and quick call, WhatsApp, Telegram', 'Private notes stay on your device'],
+     m_title='Today', m_sec='Upcoming', m_name='Mom', m_meta='Kyiv · 21:30', m_call='Call', m_done='Done', m_b='Birthday in 6 days', m_bname='Anna'),
   ),
   badge_available_play='Available on Google Play', badge_available_ms='Available on Microsoft Store',
   cta_web='Open web app', cta_play='Google Play', cta_ms='Get it on Microsoft Store',
@@ -93,7 +97,7 @@ T = {
   services_title='Що ми створюємо', services_sub='Від першого ескізу до публікації в магазині — мобільні, десктопні й вебзастосунки.',
   discuss='Обговорити',
   products_title='Наші продукти', products_sub='Власні застосунки — доказ того, що ми випускаємо справжні робочі продукти.',
-  filter_label='Фільтр продуктів за платформою', filter_all='Усі', in_dev_title='У розробці',
+  filter_label='Фільтр продуктів за платформою', filter_all='Усі', in_dev_title='Далі буде', in_dev_sub='Наші найбільші релізи — вже в розробці.', concept='Концепт-превʼю', notify='Отримати ранній доступ', in_dev_badge='У розробці',
   available='Доступно', coming='Незабаром',
   empty_macos='Наш перший реліз для macOS уже в роботі. Потрібен застосунок для macOS на замовлення?',
   how_title='Як ми працюємо',
@@ -129,8 +133,12 @@ T = {
                   badges=[('Web','available'),('Android','available_play')], alt='Вебверсія BRNV Currency Converter'),
    looper=dict(desc='Перетворює кілька треків на безшовний мікс від 15 хвилин до 10 годин. Повністю офлайн.',
                badges=[('Windows','available_ms')], alt='Редактор таймлайну BRNV Audio Looper'),
-   shortcuts=dict(desc='Друкуйте менше: короткі коди розгортаються в повний текст будь-де у Windows.'),
-   family=dict(desc='Спокійні нагадування бути на зв’язку з близькими — з урахуванням часових поясів.'),
+   shortcuts=dict(desc='Друкуйте менше: короткі коди розгортаються в повний текст будь-де у Windows.',
+     feats=['Працює в будь-якій програмі, офлайн і без акаунта', 'Шаблони з полями: ім’я, дата, сума, списки', 'Спільні командні папки з правами доступу'],
+     demo_typed=';підпис', demo_text=['З повагою,', 'команда BRNV Apps', 'brnvapps.com'], demo_label='Повідомлення'),
+   family=dict(desc='Спокійні нагадування бути на зв’язку з близькими — з урахуванням часових поясів.',
+     feats=['Нагадує в зручний час — і для вас, і для них', 'Дні народження, історія та швидкий дзвінок, WhatsApp, Telegram', 'Особисті нотатки лишаються на пристрої'],
+     m_title='Сьогодні', m_sec='Найближчі', m_name='Мама', m_meta='Київ · 21:30', m_call='Подзвонити', m_done='Готово', m_b='День народження через 6 днів', m_bname='Анна'),
   ),
   badge_available_play='Доступно в Google Play', badge_available_ms='Доступно в Microsoft Store',
   cta_web='Відкрити вебверсію', cta_play='Google Play', cta_ms='Завантажити з Microsoft Store',
@@ -213,20 +221,63 @@ def products_html(t, root):
     return '\n'.join(out)
 
 def indev_html(t, root):
-    out = []
-    for p in INDEV:
-        d = t['products'][p['key']]
-        out.append(f'''        <article data-platforms="{p['platforms']}" class="reveal card p-5 flex items-start gap-4">
-          <img src="{root}assets/img/{p['icon']}" width="48" height="48" alt="" class="w-12 h-12 rounded-md shrink-0" loading="lazy">
-          <div class="flex flex-col gap-1 min-w-0">
-            <div class="flex flex-wrap items-center gap-2">
-              <h4 class="font-head text-title-md">{e(p['name'])}</h4>
-              <span class="px-2.5 py-0.5 rounded-full bg-surface-high text-muted text-label-sm">{p['label']} · {e(t['coming'])}</span>
+    sc, fm = t['products']['shortcuts'], t['products']['family']
+    def feats(lst):
+        return '\n'.join(f'<li class="flex gap-2.5"><span class="text-teal text-[18px] mt-0.5">{icon("check")}</span><span>{e(x)}</span></li>' for x in lst)
+    def head(p, d):
+        return f'''<div class="flex items-center gap-4">
+            <img src="{root}assets/img/{p['icon']}" width="56" height="56" alt="" class="w-14 h-14 rounded-md shrink-0" loading="lazy">
+            <div class="flex flex-col gap-1.5">
+              <h4 class="font-head text-headline-md">{e(p['name'])}</h4>
+              <span class="self-start inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-accent/15 text-muted text-label-sm"><span class="w-1.5 h-1.5 rounded-full bg-accent" aria-hidden="true"></span>{p['label']} · {e(t['in_dev_badge'])}</span>
             </div>
-            <p class="text-body-md text-muted text-pretty">{e(d['desc'])}</p>
           </div>
-        </article>''')
-    return '\n'.join(out)
+          <p class="text-body-lg text-muted text-pretty">{e(d['desc'])}</p>
+          <ul class="flex flex-col gap-2 text-body-md text-ink">{feats(d['feats'])}</ul>'''
+    P = {p['key']: p for p in INDEV}
+    lines = ''.join(f'<span class="block">{e(x)}</span>' for x in sc['demo_text'])
+    shortcuts = f'''        <article data-platforms="windows" class="reveal rounded-xl bg-surface border border-line p-6 lg:p-8 flex flex-col gap-6">
+          {head(P['shortcuts'], sc)}
+          <figure class="flex-1 flex flex-col rounded-lg border border-line bg-bg overflow-hidden min-h-[260px]" aria-label="{e(t['concept'])}">
+            <div class="flex items-center justify-between px-4 h-8 bg-surface-high border-b border-line">
+              <span class="flex gap-1.5" aria-hidden="true"><span class="w-2.5 h-2.5 rounded-full bg-line"></span><span class="w-2.5 h-2.5 rounded-full bg-line"></span><span class="w-2.5 h-2.5 rounded-full bg-line"></span></span>
+              <span class="text-label-sm text-muted">{e(t['concept'])}</span>
+            </div>
+            <div class="flex-1 p-6 flex flex-col justify-center gap-3">
+              <span class="text-label-sm text-muted">{e(sc['demo_label'])}</span>
+              <div class="sc-demo font-body text-body-lg text-ink min-h-[90px]" data-typed="{e(sc['demo_typed'])}" aria-hidden="true">
+                <span class="sc-typed font-mono text-accent"></span><span class="sc-caret inline-block w-[2px] h-[1.1em] align-[-3px] bg-accent ml-0.5"></span>
+                <div class="sc-out hidden">{lines}</div>
+              </div>
+            </div>
+          </figure>
+          <a href="#contact" data-type="other" class="btn-secondary px-6 py-3 self-start">{e(t['notify'])} <span class="text-[16px]">{icon('arrow-right')}</span></a>
+        </article>'''
+    family = f'''        <article data-platforms="android" class="reveal rounded-xl bg-surface border border-line p-6 lg:p-8 flex flex-col gap-6">
+          {head(P['family'], fm)}
+          <figure class="rounded-lg border border-line bg-bg overflow-hidden px-6 pt-3 flex flex-col items-center gap-3" aria-label="{e(t['concept'])}">
+            <span class="self-end text-label-sm text-muted">{e(t['concept'])}</span>
+            <div class="w-[230px] rounded-t-[28px] border-[5px] border-b-0 border-surface-top bg-[#141122] px-4 pt-4 pb-5 flex flex-col gap-3" aria-hidden="true">
+              <div class="flex items-center justify-between"><span class="font-head text-title-lg">{e(fm['m_title'])}</span><span class="w-7 h-7 rounded-md bg-accent text-bg flex items-center justify-center text-[16px]">{icon('plus')}</span></div>
+              <span class="text-[11px] uppercase tracking-wide text-muted">{e(fm['m_sec'])}</span>
+              <div class="rounded-md border border-line bg-surface p-3 flex flex-col gap-2.5">
+                <div class="flex items-center gap-2.5">
+                  <span class="w-8 h-8 rounded-full bg-accent/20 text-accent text-label-sm flex items-center justify-center font-semibold">{e(fm['m_name'][0])}</span>
+                  <div class="flex flex-col min-w-0"><span class="text-label-lg">{e(fm['m_name'])}</span><span class="text-[11px] text-muted truncate">{e(fm['m_meta'])}</span></div>
+                  <span class="ml-auto text-[11px] font-mono px-1.5 py-0.5 rounded bg-teal/15 text-teal">20:30</span>
+                </div>
+                <span class="rounded-md bg-teal text-bg text-label-md font-semibold text-center py-2 flex items-center justify-center gap-1.5"><span class="text-[14px]">{icon('phone')}</span>{e(fm['m_call'])}</span>
+                <span class="rounded-md bg-surface-high text-ink text-label-md text-center py-2 flex items-center justify-center gap-1.5"><span class="text-[14px]">{icon('check')}</span>{e(fm['m_done'])}</span>
+              </div>
+              <div class="rounded-md border border-line bg-surface p-3 flex items-center gap-2.5">
+                <span class="w-8 h-8 rounded-full bg-[#FFD1AA]/20 text-[#FFD1AA] flex items-center justify-center text-[15px]">{icon('cake')}</span>
+                <div class="flex flex-col min-w-0"><span class="text-label-lg">{e(fm['m_bname'])}</span><span class="text-[11px] text-muted">{e(fm['m_b'])}</span></div>
+              </div>
+            </div>
+          </figure>
+          <a href="#contact" data-type="other" class="btn-secondary px-6 py-3 self-start">{e(t['notify'])} <span class="text-[16px]">{icon('arrow-right')}</span></a>
+        </article>'''
+    return shortcuts + '\n' + family
 
 def steps_html(t):
     out = []
