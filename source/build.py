@@ -283,7 +283,7 @@ def steps_html(t):
     out = []
     for n, (ic, title, desc) in enumerate(t['steps'], 1):
         out.append(f'''      <li class="reveal card p-6 flex flex-col gap-4">
-        <div class="flex items-center justify-between"><span class="icon-tile">{icon(ic)}</span><span class="font-head text-headline-md text-line">0{n}</span></div>
+        <div class="flex items-center justify-between"><span class="icon-tile">{icon(ic)}</span><span class="font-head text-headline-md text-[#6E6A94]" aria-hidden="true">0{n}</span></div>
         <h3 class="font-head text-title-lg">{e(title)}</h3>
         <p class="text-body-md text-muted text-pretty">{e(desc)}</p>
       </li>''')
