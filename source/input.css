@@ -34,7 +34,7 @@
 
 /* Effects */
 .hero-word { display: inline-block; white-space: nowrap; }
-.hero-char { display: inline-block; transform-origin: 50% 80%; transition: transform 220ms cubic-bezier(.2,.8,.2,1.4), color 160ms ease-out; will-change: transform; }
+.hero-char { display: inline-block; transition: transform 160ms ease-out, color 160ms ease-out; will-change: transform; }
 .tilt { transform-style: preserve-3d; transition: transform 200ms ease-out; position: relative; overflow: hidden; }
 .tilt .glare { position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity 200ms ease-out; }
 .fx-cursor, .fx-cursor * { cursor: none !important; }

@@ -133,7 +133,23 @@
 {{indev}}
       </div>
     </div>
+  </section>
 
+  <!-- HOW WE WORK -->
+  <section id="how-we-work" class="section">
+    <h2 class="h2 mb-10 reveal">{{how_title}}</h2>
+    <ol class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+{{steps}}
+    </ol>
+  </section>
+
+  <!-- BANNER -->
+  <section class="max-w-[1280px] mx-auto px-6 pb-16 lg:pb-24">
+    <div class="reveal relative overflow-hidden rounded-xl border border-accent/40 bg-gradient-to-br from-accent/25 via-surface to-surface p-8 lg:p-12 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+      <div class="flex flex-col gap-3 max-w-2xl">
+        <h2 class="font-head text-display-md-mobile md:text-headline-lg text-balance">{{banner_title}}</h2>
+        <p class="text-body-lg text-muted text-pretty">{{banner_sub}}</p>
+      </div>
       <a href="#contact" class="btn-primary px-7 py-4 shrink-0 self-start lg:self-auto">{{cta_start}} <span class="text-[18px]">{{icon:arrow-right}}</span></a>
     </div>
   </section>

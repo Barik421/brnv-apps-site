@@ -73,31 +73,25 @@
     requestAnimationFrame(loop);
   })();
 
-  /* Headline letters react to cursor */
-  var h1 = document.getElementById('hero-headline');
-  if (h1) {
-    var text = h1.textContent.replace(/\s+/g, ' ').trim();
-    h1.setAttribute('aria-label', text);
-    h1.innerHTML = text.split(' ').map(function (w) {
+  /* Headings: letters react to the cursor (hero + every section title) */
+  document.querySelectorAll('#hero-headline, main h2').forEach(function (h) {
+    var text = h.textContent.replace(/\s+/g, ' ').trim();
+    h.setAttribute('aria-label', text);
+    h.innerHTML = text.split(' ').map(function (w) {
       return '<span class="hero-word" aria-hidden="true">' + w.split('').map(function (c) { return '<span class="hero-char">' + c + '</span>'; }).join('') + '</span>';
     }).join(' ');
-    var chars = h1.querySelectorAll('.hero-char');
-    h1.addEventListener('mousemove', function (e) {
+    var chars = h.querySelectorAll('.hero-char');
+    h.addEventListener('mousemove', function (e) {
       chars.forEach(function (c) {
         var r = c.getBoundingClientRect();
-        var dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height / 2);
-        var k = Math.max(0, 1 - Math.hypot(dx, dy) / 150);
-        k = k * k * (3 - 2 * k);
-        if (!k) { c.style.transform = ''; c.style.color = ''; return; }
-        var push = -dx / 150;
-        c.style.transform = 'translate(' + (push * 10 * k).toFixed(1) + 'px,' + (-22 * k).toFixed(1) + 'px)' +
-          ' scale(' + (1 + 0.32 * k).toFixed(3) + ',' + (1 + 0.18 * k).toFixed(3) + ')' +
-          ' rotate(' + (push * 14 * k).toFixed(1) + 'deg) skewX(' + (push * -12 * k).toFixed(1) + 'deg)';
-        c.style.color = k > 0.25 ? (k > 0.6 ? '#7F77DD' : '#A9A3E8') : '';
+        var dist = Math.hypot(e.clientX - (r.left + r.width / 2), e.clientY - (r.top + r.height / 2));
+        var k = Math.max(0, 1 - dist / 90);
+        c.style.transform = k ? 'translateY(' + (-8 * k).toFixed(1) + 'px)' : '';
+        c.style.color = k > 0.35 ? '#A9A3E8' : '';
       });
     });
-    h1.addEventListener('mouseleave', function () { chars.forEach(function (c) { c.style.transform = ''; c.style.color = ''; }); });
-  }
+    h.addEventListener('mouseleave', function () { chars.forEach(function (c) { c.style.transform = ''; c.style.color = ''; }); });
+  });
 
   /* Product cards tilt + reflection */
   document.querySelectorAll('.tilt').forEach(function (card) {
