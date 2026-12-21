@@ -5,7 +5,7 @@ import html, json, os, re, shutil, subprocess, sys, time
 SRC = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.dirname(SRC)
 ICONS = os.path.join(SRC, 'node_modules/lucide-static/icons')
-BASE = os.environ.get('SITE_BASE', 'https://barik421.github.io/brnv-apps-site').rstrip('/')
+BASE = os.environ.get('SITE_BASE', 'https://brnvapps.com').rstrip('/')
 V = str(int(time.time()))[-6:]
 
 def icon(name):
@@ -374,6 +374,7 @@ def main():
     sm.append('</urlset>')
     open(f'{OUT}/sitemap.xml', 'w').write('\n'.join(sm) + '\n')
     open(f'{OUT}/.nojekyll', 'w').write('')
+    open(f'{OUT}/CNAME', 'w').write(BASE.split('://')[1] + '\n')
     subprocess.run([os.path.join(SRC, 'node_modules/.bin/tailwindcss'), '-c', f'{SRC}/tailwind.config.js',
                     '-i', f'{SRC}/input.css', '-o', f'{OUT}/assets/css/site.css', '--minify'], check=True)
     print('built', BASE)

@@ -10,8 +10,7 @@
 ```bash
 cd source
 npm install
-python3 build.py                                   # base URL: https://barik421.github.io/brnv-apps-site
-SITE_BASE=https://brnvapps.com python3 build.py    # after the custom domain is connected
+python3 build.py    # base URL: https://brnvapps.com (writes CNAME too)
 ```
 
 Texts for both languages live in `source/build.py` (`T['en']`, `T['uk']`). The contact form sends to mbrnvwork@gmail.com via FormSubmit.
