@@ -29,7 +29,7 @@
       errText.textContent = msg;
       if (withMail && data) {
         var body = 'Name: ' + data.name + '\nEmail: ' + data.email + '\nProject type: ' + data.project_type + '\n\n' + data.message;
-        mail.href = 'mailto:mbrnvwork@gmail.com?subject=' + encodeURIComponent(data.subject) + '&body=' + encodeURIComponent(body);
+        mail.href = 'mailto:hello@brnvapps.com?subject=' + encodeURIComponent(data.subject) + '&body=' + encodeURIComponent(body);
         mail.classList.remove('hidden');
       } else { mail.classList.add('hidden'); }
       err.classList.remove('hidden');

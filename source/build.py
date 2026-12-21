@@ -82,7 +82,7 @@ T = {
 <h2>Our apps</h2>
 <p>Each BRNV app has its own privacy policy, available on its store page or website.</p>
 <h2>Your rights</h2>
-<p>You can ask us to delete any message you have sent by writing to <a href="mailto:mbrnvwork@gmail.com">mbrnvwork@gmail.com</a>.</p>""",
+<p>You can ask us to delete any message you have sent by writing to <a href="mailto:hello@brnvapps.com">hello@brnvapps.com</a>.</p>""",
  ),
  'uk': dict(
   meta_title='BRNV Apps — студія розробки. Будь-яка ідея. Будь-яка платформа.',
@@ -150,7 +150,7 @@ T = {
 <h2>Наші застосунки</h2>
 <p>Кожен застосунок BRNV має власну політику конфіденційності — на його сторінці в магазині або на сайті.</p>
 <h2>Ваші права</h2>
-<p>Ви можете попросити видалити надіслане повідомлення, написавши на <a href="mailto:mbrnvwork@gmail.com">mbrnvwork@gmail.com</a>.</p>""",
+<p>Ви можете попросити видалити надіслане повідомлення, написавши на <a href="mailto:hello@brnvapps.com">hello@brnvapps.com</a>.</p>""",
  ),
 }
 
@@ -294,7 +294,7 @@ def jsonld(t, lang):
       "@context": "https://schema.org",
       "@graph": [
         {"@type": "Organization", "@id": BASE + "/#org", "name": "BRNV Apps", "url": BASE + "/",
-         "logo": BASE + "/assets/img/apple-touch-icon.png", "email": "mbrnvwork@gmail.com",
+         "logo": BASE + "/assets/img/apple-touch-icon.png", "email": "hello@brnvapps.com",
          "slogan": t['hero_title'], "founder": {"@type": "Person", "name": "Maksym Baranovych"}, "sameAs": ["https://github.com/Barik421", "https://brnvconverter.com"]},
         {"@type": "WebSite", "@id": BASE + "/#site", "url": BASE + "/", "name": "BRNV Apps", "inLanguage": ["en", "uk"], "publisher": {"@id": BASE + "/#org"}},
         {"@type": "WebApplication", "name": "BRNV Currency Converter", "url": "https://brnvconverter.com", "applicationCategory": "FinanceApplication", "operatingSystem": "Web, Android", "sameAs": ["https://play.google.com/store/apps/details?id=com.brnv.currencyconverter"], "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "author": {"@id": BASE + "/#org"}},
