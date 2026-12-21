@@ -22,7 +22,7 @@
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 <link rel="preload" href="assets/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/site.css?v=738161">
+<link rel="stylesheet" href="assets/css/site.css?v=883029">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://barik421.github.io/brnv-apps-site/#org", "name": "BRNV Apps", "url": "https://barik421.github.io/brnv-apps-site/", "logo": "https://barik421.github.io/brnv-apps-site/assets/img/apple-touch-icon.png", "email": "mbrnvwork@gmail.com", "slogan": "Any idea. Any platform.", "founder": {"@type": "Person", "name": "Maksym Baranovych"}, "sameAs": ["https://github.com/Barik421", "https://brnvconverter.com"]}, {"@type": "WebSite", "@id": "https://barik421.github.io/brnv-apps-site/#site", "url": "https://barik421.github.io/brnv-apps-site/", "name": "BRNV Apps", "inLanguage": ["en", "uk"], "publisher": {"@id": "https://barik421.github.io/brnv-apps-site/#org"}}, {"@type": "WebApplication", "name": "BRNV Currency Converter", "url": "https://brnvconverter.com", "applicationCategory": "FinanceApplication", "operatingSystem": "Web, Android", "sameAs": ["https://play.google.com/store/apps/details?id=com.brnv.currencyconverter"], "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "author": {"@id": "https://barik421.github.io/brnv-apps-site/#org"}}, {"@type": "SoftwareApplication", "name": "BRNV Audio Looper", "applicationCategory": "MultimediaApplication", "operatingSystem": "Windows 10, Windows 11", "url": "https://apps.microsoft.com/detail/9P2VDFWF67MS", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "author": {"@id": "https://barik421.github.io/brnv-apps-site/#org"}}]}</script>
 </head>
 <body>
@@ -951,12 +951,12 @@
         </div>
       </div>
       <div class="lg:col-span-7">
-        <form id="contact-form" class="card p-6 lg:p-8 flex flex-col gap-5" action="https://formsubmit.co/mbrnvwork@gmail.com" method="POST" novalidate>
-          <input type="hidden" name="_subject" value="BRNV Apps — new project request">
-          <input type="hidden" name="_template" value="table">
-          <input type="hidden" name="_captcha" value="false">
+        <form id="contact-form" class="card p-6 lg:p-8 flex flex-col gap-5" action="https://api.web3forms.com/submit" method="POST" novalidate>
+          <input type="hidden" name="access_key" value="7da602f3-ed51-4b38-a8b0-b165e0c02737">
+          <input type="hidden" name="subject" value="BRNV Apps — new project request">
+          <input type="hidden" name="from_name" value="BRNV Apps website">
           <input type="hidden" name="language" value="en">
-          <input type="text" name="_honey" class="hidden" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <input type="checkbox" name="botcheck" class="hidden" tabindex="-1" autocomplete="off" aria-hidden="true">
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
             <label class="flex flex-col gap-2"><span class="text-label-lg">Name</span>
               <input name="name" type="text" required autocomplete="name" class="field" placeholder="Your name"></label>
@@ -976,7 +976,7 @@
             </select></label>
           <label class="flex flex-col gap-2"><span class="text-label-lg">Message</span>
             <textarea name="message" rows="5" required class="field resize-y" placeholder="Tell us briefly about your idea or the product you are interested in…"></textarea></label>
-          <p id="form-error" class="hidden text-label-md text-[#FFB4AB]" role="alert"></p>
+          <p id="form-error" class="hidden text-label-md text-[#FFB4AB]" role="alert"><span id="form-error-text"></span> <a id="form-mailto" href="mailto:mbrnvwork@gmail.com" class="hidden underline underline-offset-2 text-ink hover:text-accent">Send it by email instead →</a></p>
           <div class="flex flex-wrap items-center gap-4">
             <button type="submit" class="btn-primary px-7 py-3.5">Send</button>
             <p id="form-ok" class="hidden items-center gap-2 text-label-lg text-teal" role="status"><svg class="ico" aria-hidden="true" focusable="false"
@@ -1042,7 +1042,7 @@
   </div>
 </footer>
 
-<script>window.BRNV={formErr:"Could not send the message. Please email us at mbrnvwork@gmail.com.",formInvalid:"Please fill in your name, a valid email and a message.",sending:"Sending…"};</script>
-<script src="assets/js/site.js?v=738161" defer></script>
+<script>window.BRNV={formErr:"Could not send the message right now.",formInvalid:"Please fill in your name, a valid email and a message.",sending:"Sending…"};</script>
+<script src="assets/js/site.js?v=883029" defer></script>
 </body>
 </html>

@@ -44,7 +44,7 @@ T = {
   ph_name='Your name', ph_msg='Tell us briefly about your idea or the product you are interested in…',
   form_ok="Thanks! We'll get back to you soon.", form_sending='Sending…',
   form_invalid='Please fill in your name, a valid email and a message.',
-  form_err='Could not send the message. Please email us at mbrnvwork@gmail.com.',
+  form_err='Could not send the message right now.', form_mailto='Send it by email instead →',
   footer_privacy='Privacy Policy',
   types=[('android','Android app'),('ios','iOS app'),('windows','Windows app'),('macos','macOS app'),('web','Website or web app'),('extension','Browser extension'),('license','Buy or license a product'),('other','Other')],
   services=[
@@ -78,7 +78,7 @@ T = {
   privacy_body="""<p>Last updated: 20 December 2026.</p>
 <h2>What this website collects</h2>
 <p>This website does not use analytics, advertising or tracking cookies.</p>
-<p>When you send the contact form, the details you enter (name, email, project type and message) are delivered to our inbox through the FormSubmit service (formsubmit.co). We use them only to reply to your request and do not share them with anyone else.</p>
+<p>When you send the contact form, the details you enter (name, email, project type and message) are delivered to our inbox through the Web3Forms service (web3forms.com). We use them only to reply to your request and do not share them with anyone else.</p>
 <h2>Our apps</h2>
 <p>Each BRNV app has its own privacy policy, available on its store page or website.</p>
 <h2>Your rights</h2>
@@ -112,7 +112,7 @@ T = {
   ph_name='Ваше ім’я', ph_msg='Коротко опишіть ідею або продукт, який вас цікавить…',
   form_ok='Дякуємо! Ми скоро зв’яжемося з вами.', form_sending='Надсилаємо…',
   form_invalid='Вкажіть ім’я, правильний email і повідомлення.',
-  form_err='Не вдалося надіслати повідомлення. Напишіть нам на mbrnvwork@gmail.com.',
+  form_err='Зараз не вдалося надіслати повідомлення.', form_mailto='Надіслати поштою →',
   footer_privacy='Політика конфіденційності',
   types=[('android','Застосунок для Android'),('ios','Застосунок для iOS'),('windows','Застосунок для Windows'),('macos','Застосунок для macOS'),('web','Сайт або вебзастосунок'),('extension','Розширення для браузера'),('license','Купівля або ліцензія продукту'),('other','Інше')],
   services=[
@@ -146,7 +146,7 @@ T = {
   privacy_body="""<p>Оновлено: 20 грудня 2026 року.</p>
 <h2>Що збирає цей сайт</h2>
 <p>Сайт не використовує аналітику, рекламу чи файли cookie для відстеження.</p>
-<p>Коли ви надсилаєте форму, введені дані (ім’я, email, тип проєкту та повідомлення) надходять нам на пошту через сервіс FormSubmit (formsubmit.co). Ми використовуємо їх лише для відповіді на ваш запит і нікому не передаємо.</p>
+<p>Коли ви надсилаєте форму, введені дані (ім’я, email, тип проєкту та повідомлення) надходять нам на пошту через сервіс Web3Forms (web3forms.com). Ми використовуємо їх лише для відповіді на ваш запит і нікому не передаємо.</p>
 <h2>Наші застосунки</h2>
 <p>Кожен застосунок BRNV має власну політику конфіденційності — на його сторінці в магазині або на сайті.</p>
 <h2>Ваші права</h2>

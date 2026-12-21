@@ -187,12 +187,12 @@
         </div>
       </div>
       <div class="lg:col-span-7">
-        <form id="contact-form" class="card p-6 lg:p-8 flex flex-col gap-5" action="https://formsubmit.co/mbrnvwork@gmail.com" method="POST" novalidate>
-          <input type="hidden" name="_subject" value="BRNV Apps — new project request">
-          <input type="hidden" name="_template" value="table">
-          <input type="hidden" name="_captcha" value="false">
+        <form id="contact-form" class="card p-6 lg:p-8 flex flex-col gap-5" action="https://api.web3forms.com/submit" method="POST" novalidate>
+          <input type="hidden" name="access_key" value="7da602f3-ed51-4b38-a8b0-b165e0c02737">
+          <input type="hidden" name="subject" value="BRNV Apps — new project request">
+          <input type="hidden" name="from_name" value="BRNV Apps website">
           <input type="hidden" name="language" value="{{lang}}">
-          <input type="text" name="_honey" class="hidden" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <input type="checkbox" name="botcheck" class="hidden" tabindex="-1" autocomplete="off" aria-hidden="true">
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
             <label class="flex flex-col gap-2"><span class="text-label-lg">{{form_name}}</span>
               <input name="name" type="text" required autocomplete="name" class="field" placeholder="{{ph_name}}"></label>
@@ -205,7 +205,7 @@
             </select></label>
           <label class="flex flex-col gap-2"><span class="text-label-lg">{{form_msg}}</span>
             <textarea name="message" rows="5" required class="field resize-y" placeholder="{{ph_msg}}"></textarea></label>
-          <p id="form-error" class="hidden text-label-md text-[#FFB4AB]" role="alert"></p>
+          <p id="form-error" class="hidden text-label-md text-[#FFB4AB]" role="alert"><span id="form-error-text"></span> <a id="form-mailto" href="mailto:mbrnvwork@gmail.com" class="hidden underline underline-offset-2 text-ink hover:text-accent">{{form_mailto}}</a></p>
           <div class="flex flex-wrap items-center gap-4">
             <button type="submit" class="btn-primary px-7 py-3.5">{{form_send}}</button>
             <p id="form-ok" class="hidden items-center gap-2 text-label-lg text-teal" role="status">{{icon:circle-check}} {{form_ok}}</p>

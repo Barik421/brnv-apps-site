@@ -19,26 +19,40 @@
     a.addEventListener('click', function () { if (sel) sel.value = a.getAttribute('data-type'); });
   });
 
-  /* Contact form via FormSubmit */
+  /* Contact form via Web3Forms (15 s timeout, mailto fallback with the request prefilled) */
   var form = document.getElementById('contact-form');
   if (form) {
-    var err = document.getElementById('form-error'), ok = document.getElementById('form-ok');
+    var err = document.getElementById('form-error'), errText = document.getElementById('form-error-text');
+    var mail = document.getElementById('form-mailto'), ok = document.getElementById('form-ok');
     var btn = form.querySelector('button[type=submit]'), label = btn.textContent;
-    function showErr(msg) { err.textContent = msg; err.classList.remove('hidden'); }
+    function showErr(msg, withMail, data) {
+      errText.textContent = msg;
+      if (withMail && data) {
+        var body = 'Name: ' + data.name + '\nEmail: ' + data.email + '\nProject type: ' + data.project_type + '\n\n' + data.message;
+        mail.href = 'mailto:mbrnvwork@gmail.com?subject=' + encodeURIComponent(data.subject) + '&body=' + encodeURIComponent(body);
+        mail.classList.remove('hidden');
+      } else { mail.classList.add('hidden'); }
+      err.classList.remove('hidden');
+    }
     form.addEventListener('input', function () { err.classList.add('hidden'); });
     form.addEventListener('submit', function (e) {
       e.preventDefault();
-      if (!form.checkValidity()) { showErr(window.BRNV.formInvalid); return; }
+      if (!form.checkValidity()) { showErr(window.BRNV.formInvalid, false); return; }
       var data = {};
       new FormData(form).forEach(function (v, k) { data[k] = v; });
+      if (data.botcheck) return;
       if (sel) data.project_type = sel.options[sel.selectedIndex].text;
+      data.replyto = data.email;
       btn.disabled = true; btn.textContent = window.BRNV.sending;
-      fetch('https://formsubmit.co/ajax/mbrnvwork@gmail.com', {
-        method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(data)
-      }).then(function (r) { return r.json().then(function (j) { if (!r.ok || String(j.success) === 'false') throw new Error(j.message || 'fail'); }); })
-        .then(function () { form.reset(); ok.classList.remove('hidden'); ok.classList.add('flex'); })
-        .catch(function () { showErr(window.BRNV.formErr); })
-        .then(function () { btn.disabled = false; btn.textContent = label; });
+      var ctrl = 'AbortController' in window ? new AbortController() : null;
+      var timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, 15000);
+      fetch(form.action, {
+        method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify(data), signal: ctrl ? ctrl.signal : undefined
+      }).then(function (r) { return r.json().then(function (j) { if (!r.ok || !j.success) throw new Error(j.message || 'fail'); }); })
+        .then(function () { form.reset(); err.classList.add('hidden'); ok.classList.remove('hidden'); ok.classList.add('flex'); })
+        .catch(function () { showErr(window.BRNV.formErr, true, data); })
+        .then(function () { clearTimeout(timer); btn.disabled = false; btn.textContent = label; });
     });
   }
 
