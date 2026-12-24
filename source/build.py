@@ -378,6 +378,7 @@ def main():
     open(f'{OUT}/CNAME', 'w').write(BASE.split('://')[1] + '\n')
     subprocess.run([os.path.join(SRC, 'node_modules/.bin/tailwindcss'), '-c', f'{SRC}/tailwind.config.js',
                     '-i', f'{SRC}/input.css', '-o', f'{OUT}/assets/css/site.css', '--minify'], check=True)
+    subprocess.run(['node', os.path.join(SRC, 'text-shortcuts/build.mjs')], check=True)
     print('built', BASE)
 
 if __name__ == '__main__':

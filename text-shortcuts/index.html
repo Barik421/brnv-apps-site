@@ -1,4 +1,18 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="icon" href="/assets/img/icon-text-shortcuts.svg"><link rel="canonical" href="https://brnvapps.com/text-shortcuts/"><link rel="alternate" hreflang="uk" href="https://brnvapps.com/uk/text-shortcuts/"><link rel="alternate" hreflang="en" href="https://brnvapps.com/text-shortcuts/"><title>BRNV Text Shortcuts · Text expansion for Windows and Chrome</title><style>*{box-sizing:border-box}
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Text expander for Windows &amp; Chrome | BRNV Text Shortcuts</title><meta name="description" content="Bring your shortcuts from TextExpander or Text Blaze. Reuse them in chats, emails and documents, even offline.">
+<link rel="canonical" href="https://brnvapps.com/text-shortcuts/"><link rel="icon" href="/assets/img/icon-text-shortcuts.svg">
+<link rel="alternate" hreflang="en" href="https://brnvapps.com/text-shortcuts/">
+<link rel="alternate" hreflang="uk" href="https://brnvapps.com/uk/text-shortcuts/">
+<link rel="alternate" hreflang="de" href="https://brnvapps.com/de/text-shortcuts/">
+<link rel="alternate" hreflang="es" href="https://brnvapps.com/es/text-shortcuts/">
+<link rel="alternate" hreflang="fr" href="https://brnvapps.com/fr/text-shortcuts/">
+<link rel="alternate" hreflang="it" href="https://brnvapps.com/it/text-shortcuts/">
+<link rel="alternate" hreflang="pt" href="https://brnvapps.com/pt/text-shortcuts/">
+<link rel="alternate" hreflang="pl" href="https://brnvapps.com/pl/text-shortcuts/">
+<link rel="alternate" hreflang="ja" href="https://brnvapps.com/ja/text-shortcuts/">
+<link rel="alternate" hreflang="x-default" href="https://brnvapps.com/text-shortcuts/">
+<style>*{box-sizing:border-box}
 :root{--ink:#12151b;--panel:#1f252e;--text:#b8c2d0;--line:#303744;--red:#ff646b;--wine:#af2336;--tan:#ded6c9;scroll-behavior:smooth}
 body{margin:0;background:var(--ink);color:#fafbfe;font:16px/1.5 "Segoe UI",Arial,sans-serif}
 .wrap{width:min(1160px,91%);margin:auto}
@@ -160,13 +174,51 @@ footer{padding:32px 0;flex-wrap:wrap}
  #compare th,#compare td:nth-child(2),#compare td:last-child{grid-column:1/-1}
  #compare td span{display:block;color:var(--text);font-size:13px;font-weight:400}
 }
+.locale{position:relative;border:0}
+.locale summary{display:flex;align-items:center;gap:8px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--panel);min-height:44px;font-size:14px}
+.locale summary:after{content:"⌄";line-height:1;transform:translateY(-2px)}
+.locale[open] summary:after{transform:rotate(180deg)}
+.locale div{position:absolute;top:calc(100% + 6px);right:0;min-width:166px;background:var(--panel);border:1px solid #485264;padding:6px;border-radius:12px;box-shadow:0 12px 40px #0006;max-height:70vh;overflow:auto;z-index:5}
+.locale a{display:block;padding:10px 14px;border-radius:6px}
+.locale a[aria-current],.locale a:hover{color:#ff979d;background:#381e26}
+.suggestion{position:absolute;top:100%;right:5%;background:#272e38;font-size:14px;border-radius:0 0 10px 10px;padding:6px 12px;color:#ffe0e1}
+.locale[open]+.suggestion{display:none}
+.guide{padding:60px 0}
+.guide>a,.related span{color:#ff858a}
+.guide h1{max-width:23em;font-size:clamp(34px,4vw,56px);margin:24px 0}
+.guide>p{font-size:20px;max-width:68ch}
+.guidebody,.related>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px;margin-top:38px;align-items:start}
+.guidebody h2{font-size:23px}
+.guidebody p+h2{margin-top:24px}
+.guidebody .sample p:first-of-type{font-size:21px;color:white}
+.related>div{gap:0 36px;margin-top:20px}
+.related a{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:16px 0;border-top:1px solid var(--line)}
+.bar{gap:14px}
+.bar nav{gap:16px}
+body{overflow-wrap:anywhere}
+.panel,.hero>*,.pair>*,.benefits>*>div{min-width:0}
+.controls>div{flex-wrap:wrap}
+footer .brand{margin-right:auto}
+#compare td:nth-child(3),#compare td:nth-child(4){white-space:normal}
+@media(max-width:1150px){
+ nav{display:none;position:absolute;top:100%;left:0;right:0;background:var(--ink);padding:16px 5%;border-bottom:1px solid var(--line)}
+ nav.show{display:grid;gap:0}nav a{padding:12px}
+ #menu{display:flex;padding:10px}
+}
+@media(max-width:850px){
+ .guidebody,.related>div{grid-template-columns:100%}
+ .guide{padding:40px 0}
+ .guide>p{font-size:17px}
+ .bar{gap:8px}
+}
+@media(max-width:380px){.status{flex-wrap:wrap}.calc{gap:4px}.calc input{width:63px}.plan{padding:14px}}
 </style></head>
- <body><header id="home"><div class="wrap bar"><a class="brand" href="#home"><i>Ⅰ</i><span>BRNV<small>Text Shortcuts</small></span></a><nav id="nav"><a href="#why">Benefits</a><a href="#pricing">Pricing</a><a href="#compare">Compare</a><a href="#platforms">Chrome</a><a href="#demo">Demo</a><a href="#faq">FAQ</a></nav>
- <div class="langs"><a href="/text-shortcuts/" class="on" lang="en">EN</a><a href="/uk/text-shortcuts/" class="" lang="uk">UA</a></div>
+<body><header id="home"><div class="wrap bar"><a class="brand" href="#home"><i>Ⅰ</i><span>BRNV<small>Text Shortcuts</small></span></a><nav id="nav"><a href="#why">Benefits</a><a href="#pricing">Pricing</a><a href="#compare">Compare</a><a href="#platforms">Chrome</a><a href="#demo">Demo</a><a href="#faq">FAQ</a></nav>
+ <details class="locale"><summary aria-label="Language">EN</summary><div><a href="/text-shortcuts/" lang="en" hreflang="en" aria-current="page">English</a><a href="/uk/text-shortcuts/" lang="uk" hreflang="uk" >Українська</a><a href="/de/text-shortcuts/" lang="de" hreflang="de" >Deutsch</a><a href="/es/text-shortcuts/" lang="es" hreflang="es" >Español</a><a href="/fr/text-shortcuts/" lang="fr" hreflang="fr" >Français</a><a href="/it/text-shortcuts/" lang="it" hreflang="it" >Italiano</a><a href="/pt/text-shortcuts/" lang="pt" hreflang="pt" >Português</a><a href="/pl/text-shortcuts/" lang="pl" hreflang="pl" >Polski</a><a href="/ja/text-shortcuts/" lang="ja" hreflang="ja" >日本語</a></div></details>
  <a href="#download" class="btn red"><svg aria-hidden="true" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M2 5l8-1v7H2zm10-1.3L22 2v9H12zM2 13h8v7l-8-1zm10 0h10v9l-10-1.7z"/></svg>Platforms</a><button aria-controls="nav" aria-expanded="false" id="menu" aria-label="Menu"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 7h18M3 17h18"/></svg></button></div></header>
  <main><section class="wrap hero"><div><h1>A few keystrokes.<br>A complete reply.</h1>
  <p>Bring your shortcuts from TextExpander or Text Blaze. Reuse them in chats, emails and documents, even offline.</p>
- <a class="deal" href="#pricing">40 shortcuts free <span>·</span> Pro <b id="heroPrice"></b> ↓</a>
+ <a class="deal" href="#pricing">40 shortcuts free <span>·</span> Pro <b id="heroPrice">$3.99/month</b> ↓</a>
  <div class="actions"><a class="btn red" href="#download"><svg aria-hidden="true" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M2 5l8-1v7H2zm10-1.3L22 2v9H12zM2 13h8v7l-8-1zm10 0h10v9l-10-1.7z"/></svg>Windows · In development</a><a class="btn" href="https://chromewebstore.google.com/detail/brnv-text-shortcuts/gknleebgchfajpjiijjmbbikfpdabmon" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4.3"/><path d="M12 7.7h9M8.3 14.2 3.8 6.4m12 7.6-4.6 8"/></svg>Add to Chrome</a></div><small>Windows 10 / 11 · x64 · No account required</small></div>
  <div class="mail panel"><div class="mailhead"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="m3 7 9 6 9-6"/></svg><b>Re: Order #4819 · Delivery update</b><small>Draft</small></div>
  <div class="to">To <span>maya.lin@example.org</span></div>
@@ -177,15 +229,15 @@ footer{padding:32px 0;flex-wrap:wrap}
  <section id="pricing" class="paper"><div class="wrap">
  <div class="top"><h2>Windows plans</h2><div class="controls"><div><button id="monthly">Monthly</button><button id="yearly">Yearly</button></div><div><button data-unit="USD">USD</button><button data-unit="EUR">EUR</button><button data-unit="UAH">UAH</button></div></div></div>
  <div class="plans"><article class="plan p0"><h3>Free</h3>
- <div class="price"><strong id="Free"></strong><small id="suffix0"></small></div>
+ <div class="price"><strong id="Free">$0</strong><small id="suffix0"></small></div>
  <ul><li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m5 12 4 4 10-10"/></svg>40 active shortcuts · 5 folders</li><li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m5 12 4 4 10-10"/></svg>Unlimited expansions</li><li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m5 12 4 4 10-10"/></svg>Import, export and Drive sync</li></ul>
 
  <a class="btn" href="#compare">Compare apps ↓</a></article><article class="plan p1"><h3>Pro</h3>
- <div class="price"><strong id="Pro"></strong><small id="suffix1"></small></div>
+ <div class="price"><strong id="Pro">$3.99</strong><small id="suffix1">/month</small></div>
  <ul><li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m5 12 4 4 10-10"/></svg>Unlimited shortcuts and folders</li><li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m5 12 4 4 10-10"/></svg>Rich text and dynamic fields</li><li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m5 12 4 4 10-10"/></svg>Multiple triggers and charts</li></ul>
 
  <a class="btn" href="#compare">Compare apps ↓</a></article><article class="plan p2"><h3>Business</h3>
- <div class="price"><strong id="Business"></strong><small id="suffix2"></small></div>
+ <div class="price"><strong id="Business">$5.49</strong><small id="suffix2">/seat/month</small></div>
  <ul><li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m5 12 4 4 10-10"/></svg>Everything in Pro</li><li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m5 12 4 4 10-10"/></svg>Shared folders and permissions</li><li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m5 12 4 4 10-10"/></svg>Email invitations</li></ul>
 <div class="calc"><label for="seats">Seats</label><button id="minus" aria-label="Decrease">−</button><input id="seats" type="number" min="5" value="5"><button id="plus" aria-label="Increase">+</button></div><b id="total" aria-live="polite"></b>
  <a class="btn" href="#compare">Compare apps ↓</a></article></div>
@@ -194,11 +246,11 @@ footer{padding:32px 0;flex-wrap:wrap}
 <section id="compare" class="wrap pads">
  <h2>Compare text expanders</h2>
  <p>Individual prices in USD. Compare one month on monthly billing with the full cost of a year on annual billing.</p>
- <table aria-label="Pricing and feature comparison">
+ <table aria-label="Compare text expanders">
  <thead><tr><th scope="col">Product</th><th scope="col">Free plan</th><th scope="col">Monthly</th><th scope="col">Yearly</th><th scope="col">Highlights</th></tr></thead>
  <tbody><tr><th scope="row"><a href="#pricing">BRNV Text Shortcuts ↑</a>
    <small>Preview pricing</small></th>
-   <td><span>Free plan</span>40 active · 5 folders</td><td><span>Monthly</span>$3.99</td><td><span>Yearly</span>$34.99</td><td><span>Highlights</span>Offline without an account, import from five sources and sync with your own Google Drive.</td></tr><tr><th scope="row"><a href="https://textexpander.com/pricing">TextExpander ↗</a>
+   <td><span>Free plan</span>40 active shortcuts · 5 folders</td><td><span>Monthly</span>$3.99</td><td><span>Yearly</span>$34.99</td><td><span>Highlights</span>Offline without an account, import from five sources and sync with your own Google Drive.</td></tr><tr><th scope="row"><a href="https://textexpander.com/pricing">TextExpander ↗</a>
    <small>Free / Pro</small></th>
    <td><span>Free plan</span>5 active · unlimited storage of snippets</td><td><span>Monthly</span>$6.00</td><td><span>Yearly</span>$60.00</td><td><span>Highlights</span>One active snippet swap every two weeks on Free. Pro includes nested snippets and date math.</td></tr><tr><th scope="row"><a href="https://blaze.today/plans/">Text Blaze ↗</a>
    <small>Free / Pro</small></th>
@@ -223,19 +275,22 @@ footer{padding:32px 0;flex-wrap:wrap}
  <div class="demo"><div class="controls"><div><button data-index="0">Support</button><button data-index="1">Sales</button><button data-index="2">Signature</button></div></div>
  <textarea id="editor" aria-label="Demo" spellcheck="false"></textarea><div class="actions"><button id="run">Try it</button><button id="reset">Reset</button><button id="copy">Copy text</button></div><small role="status" id="feedback"></small>
  <details><summary>How do I create my first shortcut?</summary><p>Copy the reply. In Windows or Chrome create a shortcut with the trigger <code id="trigger"></code>. Paste the text, save and type the trigger in a draft. Add a space in delimiter mode.</p></details></div></div></section>
- <section id="faq" class="wrap pads"><h2>Questions & answers</h2>
+ <section id="faq" class="wrap pads"><h2>Questions &amp; answers</h2>
  <details><summary>How do I move my shortcuts?</summary><p>Choose import in Windows settings. Supported sources include Text Blaze (JSON v7 or CSV), TextExpander (CSV), Raycast (JSON), Alfred (.alfredsnippets) and macOS text replacements (XML .plist). Review third-party commands and formatting before saving.</p></details><details><summary>Where is my data stored?</summary><p>Personal shortcuts stay on your computer. The local database is not encrypted by the app. Drive sync is optional. Profile data and shared templates are stored on the team service.</p></details><details><summary>Does it work in every field?</summary><p>Protected fields and some editors may limit insertion. Plain text fields discard formatting. You can exclude sensitive apps.</p></details><details><summary>What happens after a trial?</summary><p>Your personal shortcuts stay saved. Choose up to 40 eligible shortcuts and 5 folders on Free. Advanced tools and shared folders require the corresponding plan.</p></details></section>
  <section id="download" class="why"><div class="wrap"><h2>Text Shortcuts for Windows</h2>
- <p>Windows download is being prepared.</p><a class="btn" href="https://chromewebstore.google.com/detail/brnv-text-shortcuts/gknleebgchfajpjiijjmbbikfpdabmon" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4.3"/><path d="M12 7.7h9M8.3 14.2 3.8 6.4m12 7.6-4.6 8"/></svg>Add to Chrome</a></div></section></main>
- <footer class="wrap"><a class="brand" href="#home"><i>Ⅰ</i><span>BRNV<small>Text Shortcuts</small></span></a><a href="https://brnvapps.com/">BRNV Apps</a><a href="https://brnvapps.com/privacy.html">Site privacy</a><a href="#pricing">Pricing</a><a href="#platforms">Chrome</a><a href="#compare">Compare</a><a href="#faq">FAQ</a><a href="#home">↑ Top</a></footer><script>const prices={"USD":{"currency":"USD","Free":{"limits":{"activeShortcuts":40,"folders":5,"expansions":null,"advanced":false},"monthly":0,"yearly":0},"Pro":{"limits":{"activeShortcuts":null,"folders":null,"expansions":null,"advanced":true},"monthly":399,"yearly":3499,"trialDays":14},"Business":{"limits":{"activeShortcuts":null,"folders":null,"expansions":null,"advanced":true},"minimumSeats":5,"trialDays":30,"trialSeats":5,"tiers":[{"from":1,"monthly":549,"yearly":4999},{"from":20,"monthly":499,"yearly":4499},{"from":50,"monthly":449,"yearly":3999},{"from":100,"monthly":399,"yearly":3499}]}},"EUR":{"currency":"EUR","Free":{"limits":{"activeShortcuts":40,"folders":5,"expansions":null,"advanced":false},"monthly":0,"yearly":0},"Pro":{"limits":{"activeShortcuts":null,"folders":null,"expansions":null,"advanced":true},"monthly":399,"yearly":3499,"trialDays":14},"Business":{"limits":{"activeShortcuts":null,"folders":null,"expansions":null,"advanced":true},"minimumSeats":5,"trialDays":30,"trialSeats":5,"tiers":[{"from":1,"monthly":549,"yearly":4999},{"from":20,"monthly":499,"yearly":4499},{"from":50,"monthly":449,"yearly":3999},{"from":100,"monthly":399,"yearly":3499}]}},"UAH":{"currency":"UAH","Free":{"limits":{"activeShortcuts":40,"folders":5,"expansions":null,"advanced":false},"monthly":0,"yearly":0},"Pro":{"limits":{"activeShortcuts":null,"folders":null,"expansions":null,"advanced":true},"monthly":18000,"yearly":150000,"trialDays":14},"Business":{"limits":{"activeShortcuts":null,"folders":null,"expansions":null,"advanced":true},"minimumSeats":5,"trialDays":30,"trialSeats":5,"tiers":[{"from":1,"monthly":25000,"yearly":229900},{"from":20,"monthly":22500,"yearly":207000},{"from":50,"monthly":20500,"yearly":184000},{"from":100,"monthly":18000,"yearly":150000}]}}};
+ <p>Windows download is being prepared.</p><a class="btn" href="https://chromewebstore.google.com/detail/brnv-text-shortcuts/gknleebgchfajpjiijjmbbikfpdabmon" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4.3"/><path d="M12 7.7h9M8.3 14.2 3.8 6.4m12 7.6-4.6 8"/></svg>Add to Chrome</a></div></section><section class="wrap pads related"><h2>Guides and comparisons</h2><div><a href="/text-shortcuts/textexpander-alternative/">TextExpander alternative for Windows <span>→</span></a><a href="/text-shortcuts/text-blaze-alternative/">Text Blaze alternative for desktop replies <span>→</span></a><a href="/text-shortcuts/text-expander-for-customer-support/">Text expansion for customer support <span>→</span></a><a href="/text-shortcuts/text-expander-for-windows/">Text expander for Windows <span>→</span></a><a href="/text-shortcuts/text-expander-for-chrome/">Text shortcuts for Chrome <span>→</span></a><a href="/text-shortcuts/free-text-expander/">Free text expander for everyday writing <span>→</span></a></div></section></main>
+ <footer class="wrap"><a class="brand" href="#home"><i>Ⅰ</i><span>BRNV<small>Text Shortcuts</small></span></a><a href="/">BRNV Apps</a><a href="/privacy.html">Site privacy</a><a href="#pricing">Pricing</a><a href="#platforms">Chrome</a><a href="#compare">Compare</a><a href="#faq">FAQ</a><a href="#home">Top</a></footer><script>const config={"unit":"USD","prices":{"USD":{"currency":"USD","Free":{"limits":{"activeShortcuts":40,"folders":5,"expansions":null,"advanced":false},"monthly":0,"yearly":0},"Pro":{"limits":{"activeShortcuts":null,"folders":null,"expansions":null,"advanced":true},"monthly":399,"yearly":3499,"trialDays":14},"Business":{"limits":{"activeShortcuts":null,"folders":null,"expansions":null,"advanced":true},"minimumSeats":5,"trialDays":30,"trialSeats":5,"tiers":[{"from":1,"monthly":549,"yearly":4999},{"from":20,"monthly":499,"yearly":4499},{"from":50,"monthly":449,"yearly":3999},{"from":100,"monthly":399,"yearly":3499}]}},"EUR":{"currency":"EUR","Free":{"limits":{"activeShortcuts":40,"folders":5,"expansions":null,"advanced":false},"monthly":0,"yearly":0},"Pro":{"limits":{"activeShortcuts":null,"folders":null,"expansions":null,"advanced":true},"monthly":399,"yearly":3499,"trialDays":14},"Business":{"limits":{"activeShortcuts":null,"folders":null,"expansions":null,"advanced":true},"minimumSeats":5,"trialDays":30,"trialSeats":5,"tiers":[{"from":1,"monthly":549,"yearly":4999},{"from":20,"monthly":499,"yearly":4499},{"from":50,"monthly":449,"yearly":3999},{"from":100,"monthly":399,"yearly":3499}]}},"UAH":{"currency":"UAH","Free":{"limits":{"activeShortcuts":40,"folders":5,"expansions":null,"advanced":false},"monthly":0,"yearly":0},"Pro":{"limits":{"activeShortcuts":null,"folders":null,"expansions":null,"advanced":true},"monthly":18000,"yearly":150000,"trialDays":14},"Business":{"limits":{"activeShortcuts":null,"folders":null,"expansions":null,"advanced":true},"minimumSeats":5,"trialDays":30,"trialSeats":5,"tiers":[{"from":1,"monthly":25000,"yearly":229900},{"from":20,"monthly":22500,"yearly":207000},{"from":50,"monthly":20500,"yearly":184000},{"from":100,"monthly":18000,"yearly":150000}]}}},"dict":{"month":"month","year":"year","seat":"seat","total":"Team total","invalid":"Enter a whole number from 5","before":"Before","after":"After","follow":"Thanks for your time today. Would Tuesday work for a follow-up?","sig":"Best regards,","copied":"Copied","copyHint":"Select and copy the text manually","reply":"Hi Maya, thanks for reaching out. I’ve updated your delivery address. You’ll receive a confirmation email shortly."},"initial":0};
 const $=id=>document.getElementById(id)
-const uk=document.documentElement.lang==="uk"
-let unit=uk?"UAH":"USD", period="monthly"
-const format=value=>new Intl.NumberFormat(uk?"uk-UA":"en-US",{style:"currency",currency:unit,minimumFractionDigits:value%100?2:0}).format(value/100)
+const {dict:d,prices}=config
+const locale=document.documentElement.lang
+const region=new Intl.Locale(navigator.language).region
+const euro="AT BE BG HR CY EE FI FR DE GR IE IT LV LT LU MT NL PT SK SI ES".split(" ")
+let unit=!region?config.unit:region==="UA"?"UAH":euro.includes(region)?"EUR":"USD",period="monthly"
+const format=value=>new Intl.NumberFormat(locale,{style:"currency",currency:unit,minimumFractionDigits:value%100?2:0}).format(value/100)
 function render(){
  const catalog=prices[unit], tiers=catalog.Business.tiers
  const seats=Number($("seats").value)
- const suffix=period==="yearly"?(uk?"/рік":"/year"):(uk?"/міс.":"/month")
+ const suffix="/"+(period==="yearly"?d.year:d.month)
  for(const b of document.querySelectorAll("[data-unit],#monthly,#yearly"))
   b.setAttribute("aria-pressed",b.dataset.unit===unit||b.id===period)
  $("heroPrice").textContent=format(catalog.Pro[period])+suffix
@@ -243,7 +298,7 @@ function render(){
  $("Pro").textContent=format(catalog.Pro[period])
  $("Business").textContent=format(tiers[0][period])
  $("suffix1").textContent=suffix
- $("suffix2").textContent=(uk?"/місце":"/seat")+suffix
+ $("suffix2").textContent="/"+d.seat+suffix
  $("minus").disabled=seats<=5
  const valid=Number.isSafeInteger(seats)&&seats>=5&&Number.isSafeInteger(seats*tiers[0][period])
  let cost=0
@@ -252,24 +307,28 @@ function render(){
   cost+=Math.max(0,Math.min(end||seats,seats)-tier.from+1)*tier[period]
   return tier.from+(end?"–"+end:"+")+" · "+format(tier[period])
  }).join(" / ")
- $("total").textContent=valid?(uk?"За команду ": "Team total ")+format(cost)+suffix:(uk?"Введіть цілу кількість від 5":"Enter a whole number from 5")
+ $("total").textContent=valid?d.total+" "+format(cost)+suffix:d.invalid
 }
+if(prices){
 for(const b of document.querySelectorAll("[data-unit]")) b.onclick=()=>{unit=b.dataset.unit;render()}
 for(const p of ["monthly","yearly"]) $(p).onclick=()=>{period=p;render()}
 $("seats").oninput=render
 for(const id of ["minus","plus"]) $(id).onclick=()=>{$("seats").value=Math.max(5,Math.trunc(Number($("seats").value))+(id==="plus"?1:-1));render()}
 render()
-const draft=$("output").textContent
+}
+const draft=d.reply
+if($("output")){
 let expanded=true
 function preview(){
  $("output").textContent=expanded?draft:";reply"
- $("before").textContent=expanded?(uk?"↶ До вставки":"↶ Show before"):(uk?"Після вставки →":"Show after →")
+ $("before").textContent=expanded?"↶ "+d.before:d.after+" →"
 }
 $("before").onclick=()=>{expanded=!expanded;preview()}
 preview()
-const examples=[[";reply",draft],[";follow",uk?"Дякую за зустріч! Чи зручно у вівторок обговорити наступні кроки?":"Thanks for your time today. Would Tuesday work for a quick follow-up?"],[";sig",uk?"З повагою,\nОлена Коваль\nДизайнерка продуктів":"Best regards,\nMaya Chen\nProduct designer"]]
+}
+const examples=[[";reply",draft],[";follow",d.follow],[";sig",d.sig+"\nMaya Chen"]]
 const editor=$("editor")
-let index=0
+let index=config.initial
 function reset(){
  editor.value=""
  $("feedback").textContent=""
@@ -287,12 +346,24 @@ editor.oninput=()=>{
  $("copy").disabled=!editor.value
 }
 $("copy").onclick=async()=>{
- try{await navigator.clipboard.writeText(editor.value);$("feedback").textContent=uk?"Скопійовано":"Copied"}
- catch{editor.select();$("feedback").textContent=uk?"Скопіюйте виділений текст вручну":"Copy the selected text manually"}
+ try{await navigator.clipboard.writeText(editor.value);$("feedback").textContent=d.copied}
+ catch{editor.select();$("feedback").textContent=d.copyHint}
 }
 reset()
 function menu(open){$("menu").setAttribute("aria-expanded",open);$("nav").classList.toggle("show",open)}
 $("menu").onclick=()=>menu(!$("nav").classList.contains("show"))
 $("nav").onclick=()=>menu(false)
 document.addEventListener("keydown",e=>{if(e.key==="Escape")menu(false)})
+
+const picker=document.querySelector(".locale")
+document.addEventListener("click",event=>{if(!picker.contains(event.target))picker.open=false})
+document.addEventListener("keydown",event=>{if(event.key==="Escape")picker.open=false})
+const preferred=navigator.language.split("-")[0]
+const suggestion=picker.querySelector('a[lang="'+CSS.escape(preferred)+'"]')
+if(preferred!==locale && suggestion && !document.referrer.startsWith(location.origin+"/")){
+ const hint=suggestion.cloneNode(true)
+ hint.className="suggestion"
+ hint.prepend("→ ")
+ picker.after(hint)
+}
 </script></body></html>
