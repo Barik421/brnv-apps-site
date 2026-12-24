@@ -65,8 +65,8 @@ T = {
                   badges=[('Web','available'),('Android','available_play')], alt='BRNV Currency Converter web app'),
    looper=dict(desc='Turn a few tracks into a seamless mix from 15 minutes to 10 hours. Fully offline.',
                badges=[('Windows','available_ms')], alt='BRNV Audio Looper timeline editor'),
-   shortcuts=dict(desc='Type less: expand short codes into full text anywhere in Windows.',
-     feats=['Works in every app, fully offline, no account', 'Rich templates with fields: name, date, amount, dropdowns', 'Shared team folders with access roles'],
+   shortcuts=dict(learn='Features and pricing', desc='Use short triggers to insert saved replies in supported Windows apps.',
+     feats=['Personal shortcuts work offline without an account', 'Rich templates with fields: name, date, amount, dropdowns', 'Shared team folders with access roles'],
      demo_typed=';sig', demo_text=['Best regards,', 'The BRNV Apps team', 'brnvapps.com'], demo_label='Message'),
    family=dict(desc='Calm reminders to keep in touch with the people who matter, across time zones.',
      feats=['Reminds you at a good time — for you and for them', 'Birthdays, history and quick call, WhatsApp, Telegram', 'Private notes stay on your device'],
@@ -133,8 +133,8 @@ T = {
                   badges=[('Web','available'),('Android','available_play')], alt='Вебверсія BRNV Currency Converter'),
    looper=dict(desc='Перетворює кілька треків на безшовний мікс від 15 хвилин до 10 годин. Повністю офлайн.',
                badges=[('Windows','available_ms')], alt='Редактор таймлайну BRNV Audio Looper'),
-   shortcuts=dict(desc='Друкуйте менше: короткі коди розгортаються в повний текст будь-де у Windows.',
-     feats=['Працює в будь-якій програмі, офлайн і без акаунта', 'Шаблони з полями: ім’я, дата, сума, списки', 'Спільні командні папки з правами доступу'],
+   shortcuts=dict(learn='Можливості й тарифи', desc='Вставляйте готові відповіді за короткими тригерами в підтримуваних програмах Windows.',
+     feats=['Особисті шорткати працюють офлайн без акаунта', 'Шаблони з полями: ім’я, дата, сума, списки', 'Спільні командні папки з правами доступу'],
      demo_typed=';підпис', demo_text=['З повагою,', 'команда BRNV Apps', 'brnvapps.com'], demo_label='Повідомлення'),
    family=dict(desc='Спокійні нагадування бути на зв’язку з близькими — з урахуванням часових поясів.',
      feats=['Нагадує в зручний час — і для вас, і для них', 'Дні народження, історія та швидкий дзвінок, WhatsApp, Telegram', 'Особисті нотатки лишаються на пристрої'],
@@ -251,7 +251,7 @@ def indev_html(t, root):
               </div>
             </div>
           </figure>
-          <a href="#contact" data-type="other" class="btn-secondary px-6 py-3 self-start">{e(t['notify'])} <span class="text-[16px]">{icon('arrow-right')}</span></a>
+          <a href="text-shortcuts/" class="btn-secondary px-6 py-3 self-start">{sc['learn']} <span class="text-[16px]">{icon('arrow-right')}</span></a>
         </article>'''
     family = f'''        <article data-platforms="android" class="reveal rounded-xl bg-surface border border-line p-6 lg:p-8 flex flex-col gap-6">
           {head(P['family'], fm)}
@@ -363,12 +363,13 @@ def main():
     shutil.copytree(f'{SRC}/img', f'{OUT}/assets/img', dirs_exist_ok=True)
     shutil.copy(f'{SRC}/favicon.svg', f'{OUT}/favicon.svg')
     open(f'{OUT}/robots.txt', 'w').write(f'User-agent: *\nAllow: /\n\nSitemap: {BASE}/sitemap.xml\n')
-    urls = [('/', '/uk/'), ('/privacy.html', '/uk/privacy.html')]
+    urls = [('/', '/uk/'), ('/privacy.html', '/uk/privacy.html'), ('/text-shortcuts/', '/uk/text-shortcuts/')]
     sm = ['<?xml version="1.0" encoding="UTF-8"?>',
           '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">']
     for en, uk in urls:
         for loc in (en, uk):
-            sm.append(f'  <url><loc>{BASE}{loc}</loc><lastmod>2026-12-20</lastmod>'
+            modified = '2026-12-20' if 'privacy' in loc else '2026-12-24'
+            sm.append(f'  <url><loc>{BASE}{loc}</loc><lastmod>{modified}</lastmod>'
                       f'<xhtml:link rel="alternate" hreflang="en" href="{BASE}{en}"/>'
                       f'<xhtml:link rel="alternate" hreflang="uk" href="{BASE}{uk}"/></url>')
     sm.append('</urlset>')
