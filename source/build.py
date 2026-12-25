@@ -251,7 +251,7 @@ def indev_html(t, root):
               </div>
             </div>
           </figure>
-          <a href="{SHORTCUTS_URL}{'uk/' if root else ''}" class="btn-secondary px-6 py-3 self-start">{sc['learn']} <span class="text-[16px]">{icon('arrow-right')}</span></a>
+          <a href="{SHORTCUTS_URL}{'uk/' if root else ''}" class="btn-primary px-6 py-3 self-start">{sc['learn']} <span class="text-[16px]">{icon('arrow-right')}</span></a>
         </article>'''
     family = f'''        <article data-platforms="android" class="reveal rounded-xl bg-surface border border-line p-6 lg:p-8 flex flex-col gap-6">
           {head(P['family'], fm)}
