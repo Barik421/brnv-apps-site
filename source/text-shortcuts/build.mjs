@@ -24,9 +24,9 @@ for(const [lang,d] of Object.entries(locales)){
   const description=main?d.intro:d[key+"Intro"]
   const alternates=[...Object.keys(languages),"x-default"].map(l=>`rel="alternate" hreflang="${l}" href="${base+path(l==="x-default"?"en":l,key)}"`)
   urls.push(`  <url><loc>${base+route}</loc>${alternates.map(a=>`<xhtml:link ${a}/>`).join("")}</url>`)
-  const switcher=`<details class="locale"><summary aria-label="${d.language}">${lang.toUpperCase()}</summary><div>${Object.entries(languages).map(([l,name])=>`<a href="${path(l,key)}" lang="${l}" hreflang="${l}" ${l===lang?'aria-current="page"':''}>${name}</a>`).join("")}</div></details>`
+  const switcher=`<details class="locale"><summary aria-label="${d.language} · ${languages[lang]}"><svg class="globe" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><span>${lang==="uk"?"УКР":lang.toUpperCase()}</span><svg class="chevron" aria-hidden="true" viewBox="0 0 16 16"><path d="m3.5 6 4.5 4.5L12.5 6"/></svg></summary><div>${Object.entries(languages).map(([l,name])=>`<a href="${path(l,key)}" lang="${l}" hreflang="${l}" ${l===lang?'aria-current="page"':''}>${name}</a>`).join("")}</div></details>`
   const links=`<section class="wrap pads related"><h2>${d.guides}</h2><div>${guides.filter(k=>k!==key).map(k=>`<a href="${path(lang,k)}">${d[k+"Title"]} <span>→</span></a>`).join("")}</div></section>`
-  const slots={...d,languages:switcher,guides:links,
+  const slots={...d,root:home,status:d.windows.split(" · ").at(-1),languages:switcher,guides:links,
     proMonthly:"$"+(prices.USD.Pro.monthly/100).toFixed(2),proYearly:"$"+(prices.USD.Pro.yearly/100).toFixed(2)}
   let body=markup.replace(/{{(\w+)}}/g,(_,name)=>{
    if(!slots[name])throw Error(name)
@@ -47,7 +47,7 @@ for(const [lang,d] of Object.entries(locales)){
    const text={transfer:d.transferText,move:d.moveText,control:d.controlText,personalize:d.personalText,folder:d.invite,team:d.teamText,offline:d.offlineText,desktop:d.search,works:d.worksText,browser:d.browserText,how:d.first+" ;reply"+d.last,unlimited:d.unlimitedText,finish:d.finishText}
    const comparison=key==="te"||key==="tb"
    const chromeLink=section("download").match(/<a class="btn"[^]*?<\/a>/)[0]
-   const action=key==="chrome"?chromeLink:`<a class="btn red" href="${home}#${key==="support"||key==="free"?"pricing":"download"}">${key==="support"||key==="free"?d.pricing:d.platforms} →</a>`
+   const action=key==="chrome"?chromeLink:`<a class="btn red" href="${home}#${key==="support"||key==="free"?"pricing":"download"}">${key==="support"||key==="free"?d.pricing:d.availability} →</a>`
    const example={support:d.reply,windows:d.sig+" Maya Chen",chrome:d.follow,free:d.follow,te:"CSV · TextExpander",tb:"JSON v7 · CSV"}[key]
    const trigger={support:";reply",windows:";sig",chrome:";follow",free:";follow",te:"TextExpander",tb:"Text Blaze"}[key]
    body=`${nav(header)}<main><article class="wrap guide"><a href="${home}">← Text Shortcuts</a>

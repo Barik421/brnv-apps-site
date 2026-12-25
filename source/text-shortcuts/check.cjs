@@ -36,13 +36,30 @@ console.log("63 pages and metadata OK")
  const page=await b.newPage({reducedMotion:'reduce'})
  const errors=[]
  page.on('pageerror',e=>errors.push(e.message))
- await page.route('**/*',r=>r.fulfill({contentType:'text/html',body:html(new URL(r.request().url()).pathname)}))
+ await page.route('**/*',r=>{
+   const url=new URL(r.request().url()).pathname
+   return r.fulfill({contentType:url.endsWith('.svg')?'image/svg+xml':'text/html',body:html(url)})
+ })
  for(const url of pages){
    await page.goto(base+url)
+   assert(await page.locator("header img").evaluate(img=>img.naturalWidth>0))
+   assert.equal(await page.locator("header .brand").getAttribute("href"),url.split("text-shortcuts/")[0]+"text-shortcuts/")
    for(const width of [1440,1024,390,320]){
      await page.setViewportSize({width,height:820})
      const problem=await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth||[...document.querySelectorAll(".panel,.plan,.controls,.btn")].some(n=>n.scrollWidth>n.clientWidth+2))
      if(problem)errors.push(url+' overflow '+width)
+   }
+   if(url.endsWith('/text-shortcuts/')){
+     const toggle=page.locator('.locale summary')
+     const position=await toggle.boundingBox()
+     await toggle.click()
+     const menu=await page.locator('.locale div').boundingBox()
+     assert(menu.x>=0&&menu.x+menu.width<=320)
+     assert.deepEqual(await toggle.boundingBox(),position)
+     await page.keyboard.press('ArrowDown')
+     assert.equal(await page.evaluate(()=>document.activeElement.lang),'en')
+     await page.keyboard.press('Escape')
+     assert(!await page.locator('.locale').evaluate(p=>p.open))
    }
    await page.evaluate(()=>{
     document.querySelector('#run').click()

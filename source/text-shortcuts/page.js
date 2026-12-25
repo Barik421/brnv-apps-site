@@ -1,9 +1,11 @@
 const $=id=>document.getElementById(id)
 const {dict:d,prices}=config
 const locale=document.documentElement.lang
-const region=new Intl.Locale(navigator.language).region
+const browserLocales=(navigator.languages.length?navigator.languages:[navigator.language]).map(s=>new Intl.Locale(s))
+const region=browserLocales[0].region
+const nearKyiv=["Europe/Kyiv","Europe/Kiev"].includes(Intl.DateTimeFormat().resolvedOptions().timeZone)
 const euro="AT BE BG HR CY EE FI FR DE GR IE IT LV LT LU MT NL PT SK SI ES".split(" ")
-let unit=!region?config.unit:region==="UA"?"UAH":euro.includes(region)?"EUR":"USD",period="monthly"
+let unit=region==="UA"||nearKyiv?"UAH":!region?config.unit:euro.includes(region)?"EUR":"USD",period="monthly"
 const format=value=>new Intl.NumberFormat(locale,{style:"currency",currency:unit,minimumFractionDigits:value%100?2:0}).format(value/100)
 function render(){
  const catalog=prices[unit], tiers=catalog.Business.tiers
@@ -68,19 +70,57 @@ $("copy").onclick=async()=>{
  catch{editor.select();$("feedback").textContent=d.copyHint}
 }
 reset()
-function menu(open){$("menu").setAttribute("aria-expanded",open);$("nav").classList.toggle("show",open)}
+function menu(open){if(open)picker.open=false;$("menu").setAttribute("aria-expanded",open);$("nav").classList.toggle("show",open)}
 $("menu").onclick=()=>menu(!$("nav").classList.contains("show"))
 $("nav").onclick=()=>menu(false)
-document.addEventListener("keydown",e=>{if(e.key==="Escape")menu(false)})
-
 const picker=document.querySelector(".locale")
-document.addEventListener("click",event=>{if(!picker.contains(event.target))picker.open=false})
-document.addEventListener("keydown",event=>{if(event.key==="Escape")picker.open=false})
-const preferred=navigator.language.split("-")[0]
-const suggestion=picker.querySelector('a[lang="'+CSS.escape(preferred)+'"]')
-if(preferred!==locale && suggestion && !document.referrer.startsWith(location.origin+"/")){
- const hint=suggestion.cloneNode(true)
+const toggle=picker.querySelector("summary")
+const links=[...picker.querySelectorAll("a")]
+picker.addEventListener("toggle",()=>{if(picker.open)menu(false)})
+document.addEventListener("click",event=>{
+ if(!picker.contains(event.target))picker.open=false
+ if(!$("nav").contains(event.target)&&!$("menu").contains(event.target))menu(false)
+})
+picker.addEventListener("focusout",event=>{
+ if(event.relatedTarget&&!picker.contains(event.relatedTarget))picker.open=false
+})
+picker.addEventListener("keydown",event=>{
+ if(!["ArrowUp","ArrowDown","Home","End"].includes(event.key))return
+ event.preventDefault()
+ picker.open=true
+ const index=links.indexOf(document.activeElement)
+ const next=event.key==="Home"?0:event.key==="End"?links.length-1:
+   event.key==="ArrowDown"?(index+1)%links.length:index<=0?links.length-1:index-1
+ links[next].focus()
+})
+document.addEventListener("keydown",event=>{
+ if(event.key!=="Escape")return
+ if(picker.open){picker.open=false;toggle.focus()}
+ if($("nav").classList.contains("show")){menu(false);$("menu").focus()}
+})
+
+// The URL wins over browser hints, including visits from search results.
+const prefKey="textShortcuts.language"
+function remember(lang){try{localStorage.setItem(prefKey,lang)}catch{}}
+let saved
+try{saved=localStorage.getItem(prefKey)}catch{}
+const candidates=[saved,...browserLocales.map(l=>l.language),"en"]
+const preferred=candidates.find(lang=>links.some(link=>link.lang===lang))
+const regional=(region==="UA"||nearKyiv)&&locale==="en"&&!saved?"uk":preferred
+for(const link of links){
+ if(location.hash&&document.getElementById(location.hash.slice(1)))link.hash=location.hash
+ link.addEventListener("click",()=>remember(link.lang))
+}
+if(regional!==locale&&!document.referrer.startsWith(location.origin+"/")){
+ const hint=document.createElement("div")
  hint.className="suggestion"
- hint.prepend("→ ")
- picker.after(hint)
+ const link=links.find(a=>a.lang===regional).cloneNode(true)
+ link.prepend("→ ")
+ link.onclick=()=>remember(regional)
+ const dismiss=document.createElement("button")
+ dismiss.textContent="×"
+ dismiss.setAttribute("aria-label",picker.querySelector("[aria-current]").textContent+" ✓")
+ dismiss.onclick=()=>{remember(locale);hint.remove()}
+ hint.append(link,dismiss)
+ document.querySelector("header").before(hint)
 }
