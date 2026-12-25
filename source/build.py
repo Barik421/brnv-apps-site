@@ -251,7 +251,7 @@ def indev_html(t, root):
               </div>
             </div>
           </figure>
-          <a href="text-shortcuts/" class="btn-secondary px-6 py-3 self-start">{sc['learn']} <span class="text-[16px]">{icon('arrow-right')}</span></a>
+          <a href="{SHORTCUTS_URL}{'uk/' if root else ''}" class="btn-secondary px-6 py-3 self-start">{sc['learn']} <span class="text-[16px]">{icon('arrow-right')}</span></a>
         </article>'''
     family = f'''        <article data-platforms="android" class="reveal rounded-xl bg-surface border border-line p-6 lg:p-8 flex flex-col gap-6">
           {head(P['family'], fm)}
@@ -350,6 +350,24 @@ def build_privacy(lang):
     tpl = open(f'{SRC}/privacy.tpl.html').read()
     return fill(tpl, v)
 
+SHORTCUTS_URL = 'https://shortcuts.brnvapps.com/'
+SHORTCUTS_LANGS = ['', 'uk/', 'de/', 'es/', 'fr/', 'it/', 'pt/', 'pl/', 'ja/']
+SHORTCUTS_ROUTES = ['', 'textexpander-alternative/', 'text-blaze-alternative/', 'text-expander-for-customer-support/',
+                    'text-expander-for-windows/', 'text-expander-for-chrome/', 'free-text-expander/']
+
+def write_shortcuts_redirects():
+    """Old /text-shortcuts/ URLs forward to the product site."""
+    for lang in SHORTCUTS_LANGS:
+        for route in SHORTCUTS_ROUTES:
+            target = SHORTCUTS_URL + lang + route
+            d = os.path.join(OUT, lang, 'text-shortcuts', route)
+            os.makedirs(d, exist_ok=True)
+            open(os.path.join(d, 'index.html'), 'w').write(
+                f'<!DOCTYPE html>\n<html><head><meta charset="utf-8"><title>BRNV Text Shortcuts</title>'
+                f'<link rel="canonical" href="{target}"><meta name="robots" content="noindex">'
+                f'<meta http-equiv="refresh" content="0; url={target}"></head>'
+                f'<body><a href="{target}">{target}</a></body></html>\n')
+
 def main():
     os.makedirs(f'{OUT}/uk', exist_ok=True)
     os.makedirs(f'{OUT}/assets/js', exist_ok=True)
@@ -363,7 +381,7 @@ def main():
     shutil.copytree(f'{SRC}/img', f'{OUT}/assets/img', dirs_exist_ok=True)
     shutil.copy(f'{SRC}/favicon.svg', f'{OUT}/favicon.svg')
     open(f'{OUT}/robots.txt', 'w').write(f'User-agent: *\nAllow: /\n\nSitemap: {BASE}/sitemap.xml\n')
-    urls = [('/', '/uk/'), ('/privacy.html', '/uk/privacy.html'), ('/text-shortcuts/', '/uk/text-shortcuts/')]
+    urls = [('/', '/uk/'), ('/privacy.html', '/uk/privacy.html')]
     sm = ['<?xml version="1.0" encoding="UTF-8"?>',
           '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">']
     for en, uk in urls:
@@ -378,7 +396,7 @@ def main():
     open(f'{OUT}/CNAME', 'w').write(BASE.split('://')[1] + '\n')
     subprocess.run([os.path.join(SRC, 'node_modules/.bin/tailwindcss'), '-c', f'{SRC}/tailwind.config.js',
                     '-i', f'{SRC}/input.css', '-o', f'{OUT}/assets/css/site.css', '--minify'], check=True)
-    subprocess.run(['node', os.path.join(SRC, 'text-shortcuts/build.mjs')], check=True)
+    write_shortcuts_redirects()
     print('built', BASE)
 
 if __name__ == '__main__':
